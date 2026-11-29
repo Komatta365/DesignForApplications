@@ -103,6 +103,8 @@ specs/Multi-Reference-IP-Adapter.md で設計中
 ## 開発リンク
 
 - [2DSpriteGraph](./index.md)
+- [スプライト画像の一貫性を保つ方法](./specs/スプライト画像の一貫性を保つ方法.md)
+- [スプライト用LoRAの学習手順](./specs/スプライト用LoRAの学習手順.md)
 - [IP-Adapter ガイド](./specs/IP-Adapter.md)
 - [Multi Reference IP-Adapter ガイド](./specs/Multi-Reference-IP-Adapter.md)
 - [複数頭身のスケルトン共有](./specs/複数の頭身のスケルトンを作成してモーションを共有.md)
