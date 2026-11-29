@@ -12,8 +12,8 @@ IndentWidth: 4
 TabWidth: 4
 
 # タブ文字は使用せず、常にスペースで展開する
-UseTab: Never
 ---
+UseTab: Never
 # C++
 # C++ ファイルにのみ適用される設定
 
