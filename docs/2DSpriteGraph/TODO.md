@@ -14,6 +14,40 @@
     - [ ] 通常モード / 上級者モード の切り替え
     - [ ] 部位別weight設定（Face、Hair、LeftSleeve、RightSleeve、Clothes、Weapon）
     - [ ] プリセット設定（一般用途: 1.0、顔重視: 1.2、服装重視: 1.4、完全固定: 1.8）
+  - [ ] 真横を向く設定で画像を生成
+    - [ ] 強いプロンプトプリセットを追加する
+      - 基本: `strict side view`, `perfect profile`, `90 degree profile`, `full profile`
+      - 方向: `character facing left` または `character facing right`
+      - 真横の判別条件: `only one eye visible`, `only one ear visible`
+      - 正射: `flat side view`, `orthographic side view`
+    - [ ] 斜め横を除外するネガティブプロンプトプリセットを強化する
+      - 斜め視点: `three quarter view`, `3/4 view`, `three-quarter view`, `angled face`, `angled view`
+      - 顔・頭の回転: `turned face`, `turned head`, `quarter profile`, `semi-profile`, `partial profile`, `head turned`
+      - 視線・正面: `looking at viewer`, `looking away`, `looking back`, `front view`, `front-facing`, `facing viewer`
+      - 透視・カメラ角度: `perspective view`, `foreshortening`, `dynamic angle`, `camera angle`, `over shoulder`
+      - 対角線構図: `diagonal view`, `diagonal pose`
+      - 両方の顔特徴: `two eyes visible`, `both eyes visible`, `both ears visible`
+    - [ ] ドット絵スプライト向けプリセットを追加する
+      - Positive: `pixel art sprite`, `strict side view`, `90 degree profile`, `only one eye visible`, `only one ear visible`, `orthographic side view`, `super deformed`, `1.5 heads tall`
+      - Negative: `three quarter view`, `3/4 view`, `angled face`, `turned face`, `front-facing`, `facing viewer`, `dynamic pose`, `dynamic camera`, `perspective`, `both eyes visible`, `both ears visible`, `diagonal view`, `realistic anatomy`
+    - [ ] SDXL向けの推奨プリセットを用意する
+      - PositiveとNegativeの組み合わせをプリセットとして保存できるようにする
+      - 推奨Positive: `pixel art sprite`, `strict side view`, `90 degree profile`, `only one eye visible`, `only one ear visible`, `orthographic side view`, `super deformed`, `1.5 heads tall`
+      - 推奨Negative: `three quarter view`, `3/4 view`, `angled face`, `turned head`, `diagonal view`, `perspective`, `both eyes visible`, `both ears visible`, `front-facing`
+    - [ ] DWPoseで完全な横向き骨格を生成できるようにする
+      - 正面骨格ではなく、片側の腕・脚を重ねる横向き骨格を使用する
+      - `left_shoulder` と `right_shoulder` をほぼ同座標にする
+      - 左右の腕・脚の重なりや肩幅の誤判定を防ぐ
+    - [ ] 方向マスター画像を参照できるようにする
+      - 最初に手作業で完全真横の `left_master.png` を作成する
+      - IP-Adapterへ `left_master.png` を渡す
+      - スプライト用途の推奨 IP-Adapter Weight は `1.2～1.5`
+      - プロンプトでも `only one eye visible` と `only one ear visible` を優先指定する
+      - 参照画像と組み合わせることで、モデルが3/4 viewへ戻ろうとする力を抑制する
+    - [ ] 生成後の向き判定を追加する
+      - `left_master.png`とのSSIMを比較する
+      - 左右反転画像とのSSIMも比較する
+      - 輪郭差分と顔の先端方向を確認して `true side` を判定する
 
 ### 予定 📋
 
@@ -123,7 +157,9 @@ specs/Multi-Reference-IP-Adapter.md で設計中
 ## 開発リンク
 
 - [2DSpriteGraph](./index.md)
+- [真横を向く設定で画像を生成する方法](./specs/真横を向く設定で画像を生成する方法.md)
 - [スプライト画像の一貫性を保つ方法](./specs/スプライト画像の一貫性を保つ方法.md)
+- [画像認識で左右判定](./specs/画像認識で左右判定.md)
 - [スプライト用LoRAの学習手順](./specs/スプライト用LoRAの学習手順.md)
 - [IP-Adapter ガイド](./specs/IP-Adapter.md)
 - [Multi Reference IP-Adapter ガイド](./specs/Multi-Reference-IP-Adapter.md)
