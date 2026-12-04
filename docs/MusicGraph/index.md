@@ -39,6 +39,7 @@ MusicGraph 開発の進捗：
 - [Composition層のノード構成](#composition層のノード構成)
 - [ノードごとの入出力型](#ノードごとの入出力型)
 - [TypeScriptの型定義](#typescriptの型定義)
+- [ゲームBGMの作成](#ゲームbgmの作成)
 - [主な機能](#主な機能)
 - [音楽処理ノード](#音楽処理ノード)
 - [使用例](#使用例)
@@ -127,6 +128,19 @@ MusicIntent → MotifData → PhraseData → NoteSequence → AudioData
 ReactFlow向けのPortDefinition、KNode、KMusicGraphと、AI ComposerからRust Coreへ渡すMusicIntentも含めます。
 
 詳細は「[TypeScriptの型定義](specs/TypeScriptの型定義.md)」を参照してください。
+
+## ゲームBGMの作成
+
+ゲームBGMは、J-POPの「Aメロ → Bメロ → サビ」よりも、ループ前提のSection構造を採用する方が実運用に適しています。
+
+```text
+Intro → Theme → Variation → Climax → Loop
+```
+
+K-Music-Graphでは、Theme・Variation・BuildUp・Climax・Loopを標準化することで、自然言語からのSection自動生成やAdaptive Musicへの展開を行いやすくします。
+
+詳細は「[ゲームBGMの作成](specs/ゲームBGMの作成.md)」を参照してください。
+実践例と工程は「[ゲームBGMの作成手順](specs/ゲームBGMの作成手順.md)」を参照してください。
 
 ## 主な機能
 
@@ -464,6 +478,11 @@ ReactFlow向けのPortDefinition、KNode、KMusicGraphと、AI ComposerからRus
 - [Composition層のノード構成](specs/Composition層のノード構成.md)
 - [ノードごとの入出力型](specs/ノードごとの入出力型.md)
 - [TypeScriptの型定義](specs/TypeScriptの型定義.md)
+- [ゲームBGMの作成](specs/ゲームBGMの作成.md)
+- [ゲームBGMの作成手順](specs/ゲームBGMの作成手順.md)
+- [ゲームBGMの作成手順（アクションゲーム）](specs/ゲームBGMの作成手順（アクションゲーム）.md)
+- [ゲームBGMの作成手順（RPG）](specs/ゲームBGMの作成手順（RPG）.md)
+- [ゲームBGMのメロディーを改善する方法](specs/ゲームBGMのメロディーを改善する方法.md)
 - [DesignForApplications 総合ガイド](../index.md)
 - [TypeScript + Rust + Tauri ハイブリッドアーキテクチャ](../typescript-react-rust-wasm-tauri/index.md)
 - [2DSpriteGraph - スプライト管理](../2DSpriteGraph/index.md)
