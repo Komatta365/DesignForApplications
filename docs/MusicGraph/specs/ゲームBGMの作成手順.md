@@ -181,6 +181,222 @@ Variation
 A A' B A
 ```
 
+## 曲のバリエーションを用意するコツ
+
+ゲームBGMのバリエーションを増やすコツは、曲を増やすのではなく「変化させる軸」を増やすことです。K-Music-Graphでは、モチーフ、編曲、リズム、装飾、緊張度を別ノードとして管理するのが効果的です。
+
+### 1. メロディは1つ、編曲を変える
+
+初心者はMelodyA、MelodyB、MelodyC、MelodyDのように新しいメロディを大量に作りがちです。しかしゲームBGMでは、次のように同じモチーフを残して編曲だけを変えた方が統一感が出ます。
+
+```text
+原型
+F# A B A
+
+Variation 1
+Flute
+
+Variation 2
+Oboe
+
+Variation 3
+Strings
+
+Variation 4
+Bell + Choir
+```
+
+プレイヤーには「同じ曲なのに変化している」と感じてもらえます。
+
+### 2. レイヤーをON/OFFする
+
+ゲーム音楽で最も効果的な方法です。
+
+```text
+Base
+Pad
+Piano
+
+Layer1
+Strings
+
+Layer2
+Percussion
+
+Layer3
+Choir
+```
+
+組み合わせ例:
+
+```text
+A: Pad + Piano
+B: Pad + Piano + Strings
+C: Pad + Piano + Strings + Percussion
+D: Pad + Piano + Choir
+```
+
+レイヤーが4トラックでも、組み合わせによって多くのパターンを生成できます。
+
+### 3. コードは同じで旋律だけを変える
+
+探索BGMでは、コード進行を固定して旋律の方向だけを変えると自然に接続できます。
+
+```text
+コード
+D | A | Bm | G
+
+固定
+
+MelodyA
+上昇
+
+MelodyB
+下降
+
+MelodyC
+休符多め
+
+MelodyD
+高音中心
+```
+
+同じコード進行を使うため、セクション間で和声的な違和感を抑えられます。
+
+### 4. 楽器を減らす
+
+楽器を増やすより、抜くことで効果が出る場合があります。
+
+```text
+通常
+Pad
+Piano
+Flute
+Strings
+
+Variation
+Pad
+Bell
+```
+
+急に音が減ることで広さや休息感を作れます。RPGや探索BGMで特に有効です。
+
+### 5. リズムを変える
+
+メロディを変更しなくても、リズムだけで印象を大きく変えられます。
+
+```text
+通常
+1拍 | 1拍 | 1拍 | 1拍
+
+Variation
+付点8分 | 4分
+```
+
+楽器が同じでも別のフレーズとして聞こえます。
+
+### 6. オクターブを変える
+
+制作コストが低いバリエーションです。
+
+```text
+MelodyA
+Flute
+
+MelodyA_High
++12 Semitone
+
+MelodyA_Low
+-12 Semitone
+```
+
+同じフレーズでも、音域によって明るさや重さが変わります。
+
+### 7. コール＆レスポンスを使う
+
+探索BGMでは、楽器同士で会話する構成がおすすめです。
+
+```text
+PatternA
+Flute
+F# A B A
+
+PatternB
+Oboe
+E D F# E
+
+遷移
+A → B → A → B
+```
+
+旋律が短い往復になるため、会話しているように聞こえます。
+
+### 8. ランダムフレーズを追加する
+
+K-Music-Graphでは、装飾用の短いフレーズを確率再生できます。
+
+```text
+BirdA / BirdB / BirdC
+BellA / BellB / BellC
+```
+
+Ambient再生中に、次のような低確率で鳴らすと反復を目立たせにくくなります。
+
+```text
+5%
+10%
+15%
+```
+
+ランダムフレーズは主旋律を壊さず、セクションの規則性を残しながら変化を加えられます。
+
+### 9. 緊張度で変化させる
+
+各Sectionに緊張度を持たせると、曲を切り替えずに段階的に盛り上げられます。
+
+| Tension | レイヤー構成 |
+|---:|---|
+| 0 | Pad + Piano |
+| 30 | Pad + Piano + Strings |
+| 60 | + Percussion |
+| 90 | + Low Brass |
+
+緊張度が上がっても主旋律を維持し、レイヤー追加とリズム密度で変化させる構成が扱いやすいです。
+
+## K-Music-Graph向けのバリエーション構造
+
+曲を量産するのではなく、次の軸を組み合わせます。
+
+```text
+Motif
+├─ A
+└─ B
+
+Orchestration
+├─ Light
+├─ Normal
+└─ Rich
+
+Rhythm
+├─ Normal
+├─ Sparse
+└─ Dense
+
+Decoration
+├─ BellA
+├─ BellB
+└─ BirdA
+```
+
+組み合わせ例:
+
+```text
+MotifA + Light + Sparse + BellA
+MotifA + Rich + Dense + BirdA
+```
+
+元のモチーフが同じでも、編成、リズム、装飾によって印象は大きく変わります。実際のゲーム制作では、新しいメロディを10個作るより、モチーフ2個、レイヤー4個、装飾フレーズ10個を組み合わせる方が少ない作業量で多様なバリエーションを生成できます。
+
 ## 5. ハーモニー作成
 
 コード進行を設計します。

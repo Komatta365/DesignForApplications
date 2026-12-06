@@ -40,6 +40,7 @@ MusicGraph 開発の進捗：
 - [ノードごとの入出力型](#ノードごとの入出力型)
 - [TypeScriptの型定義](#typescriptの型定義)
 - [ゲームBGMの作成](#ゲームbgmの作成)
+- [ゲームBGMの作成手順（探索、ダンジョン）](specs/ゲームBGMの作成手順（探索、ダンジョン）.md)
 - [主な機能](#主な機能)
 - [音楽処理ノード](#音楽処理ノード)
 - [使用例](#使用例)
@@ -141,6 +142,8 @@ K-Music-Graphでは、Theme・Variation・BuildUp・Climax・Loopを標準化す
 
 詳細は「[ゲームBGMの作成](specs/ゲームBGMの作成.md)」を参照してください。
 実践例と工程は「[ゲームBGMの作成手順](specs/ゲームBGMの作成手順.md)」を参照してください。
+曲のバリエーションをモチーフ、レイヤー、リズム、装飾、緊張度から組み合わせる方法は「[曲のバリエーションを用意するコツ](specs/ゲームBGMの作成手順.md#曲のバリエーションを用意するコツ)」を参照してください。
+探索BGMのCalm、MainMelody、HighMelodyなどの具体的なバリエーション選択条件は「[探索BGM向けバリエーション具体案](specs/ゲームBGMの作成手順（探索、ダンジョン）.md#探索bgm向けバリエーション具体案)」を参照してください。
 
 ## 主な機能
 
@@ -482,6 +485,11 @@ K-Music-Graphでは、Theme・Variation・BuildUp・Climax・Loopを標準化す
 - [ゲームBGMの作成手順](specs/ゲームBGMの作成手順.md)
 - [ゲームBGMの作成手順（アクションゲーム）](specs/ゲームBGMの作成手順（アクションゲーム）.md)
 - [ゲームBGMの作成手順（RPG）](specs/ゲームBGMの作成手順（RPG）.md)
+- [ゲームBGMの作成手順（探索、ダンジョン）](specs/ゲームBGMの作成手順（探索、ダンジョン）.md)
+- [K-Music-Graph RPG Music System](specs/K-Music-Graph%20RPG%20Music%20System.md)
+- [01_ゲームBGMの作成手順（RPG）](specs/01_ゲームBGMの作成手順（RPG）.md)
+- [02_K-Music-Graph実装仕様](specs/02_K-Music-Graph実装仕様.md)
+- [03_K-Music-Graph_JSONSchema](specs/03_K-Music-Graph_JSONSchema.md)
 - [ゲームBGMのメロディーを改善する方法](specs/ゲームBGMのメロディーを改善する方法.md)
 - [DesignForApplications 総合ガイド](../index.md)
 - [TypeScript + Rust + Tauri ハイブリッドアーキテクチャ](../typescript-react-rust-wasm-tauri/index.md)
