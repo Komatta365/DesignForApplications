@@ -311,3 +311,218 @@ MAESTRO
 で独自モデル化
 が最も現実的です。
 特に Nottingham はコード進行とメロディの対応を学習する用途に非常に優秀 なので、「コード進行を入力してメロディを生成する」最初のAI Melody Generatorを作るには最適なデータセットです。
+
+
+
+学習データからCSVを出力して、ONNXファイルを作成して、それ使用してMIDIを生成するの？
+Copilot
+はい、その理解でほぼ合っています。
+KMusicGraph向けに整理すると、
+
+
+1. データセット取得
+    ↓
+2. 学習レコード(CSV)生成
+    ↓
+3. モデル学習
+    ↓
+4. ONNX出力
+    ↓
+5. Rust/TauriでONNX推論
+    ↓
+6. MIDI生成
+ 
+になります。
+全体像
+例えば Nottingham Dataset から
+
+
+Chord: C
+Melody: E G C G
+を取得します。
+Step1 学習レコード生成
+まずCSV化します。
+
+
+current,prev,next,beat,note
+ 
+C,F,G,1,E4
+C,F,G,2,G4
+C,F,G,3,C5
+C,F,G,4,G4
+ 
+G,C,Am,1,B4
+G,C,Am,2,D5
+これが教師データです。
+Step2 モデル学習
+CSVを読み込みます。
+
+
+X = [
+    [current, prev, next, beat]
+]
+ 
+Y = [
+    note
+]
+例えば
+
+
+入力
+ 
+Current=C
+Prev=F
+Next=G
+Beat=1
+↓
+
+
+正解
+ 
+E4
+を学習します。
+学習後
+
+
+model.pt
+ができます。
+Step3 ONNXへ変換
+PyTorchモデル
+
+
+torch.onnx.export(
+    model,
+    sample_input,
+    "melody.onnx"
+)
+↓
+
+
+melody.onnx
+完成
+Step4 Rustで推論
+ゲーム側では学習不要です。
+必要なのは
+
+
+melody.onnx
+だけです。
+入力
+
+
+{
+  "CurrentChord":"C",
+  "PreviousChord":"F",
+  "NextChord":"G",
+  "Beat":1
+}
+出力
+
+
+E4
+Step5 音符列生成
+推論を繰り返します。
+
+
+Beat1
+↓
+E4
+ 
+Beat2
+↓
+G4
+ 
+Beat3
+↓
+C5
+ 
+Beat4
+↓
+G4
+生成結果
+
+
+E4 G4 C5 G4
+Step6 MIDI化
+生成結果をMIDIに変換
+
+
+E4
+G4
+C5
+G4
+↓
+
+
+NOTE_ON 64
+NOTE_ON 67
+NOTE_ON 72
+NOTE_ON 67
+↓
+
+
+melody.mid
+実際にはCSVは中間形式
+実は学習後の実行時にCSVは不要です。
+
+
+CSV
+↓
+学習
+↓
+ONNX
+ 
+まで行ったら、
+ゲームで必要なのは
+
+
+melody.onnx
+だけです。
+KMusicGraphでおすすめ
+私なら学習用に次の3ファイルを作ります。
+
+
+dataset.csv
+ 
+model.pt
+ 
+model.onnx
+実行時は
+
+
+model.onnx
+だけを配布します。
+KMusicGraph
+
+
+AI Melody Generator Node
+ 
+入力
+  Style
+  Key
+  Chord Progression
+  Tempo
+ 
+内部
+  ONNX推論
+ 
+出力
+  MidiTrack
+という構成です。
+つまり、
+
+
+Nottingham Dataset
+↓
+CSV
+↓
+PyTorch学習
+↓
+ONNX
+↓
+Rust推論
+↓
+MIDI生成
+が、現在の KMusicGraph に最も実装しやすく保守しやすい方法だと思います。さらに発展させるなら、メロディだけでなく「音の長さ(Duration)」や「Velocity」も予測して、より自然なBGMを生成できるようになります。
+
+
