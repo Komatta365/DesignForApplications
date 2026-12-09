@@ -1,3 +1,199 @@
+1位 Nottingham
+2位 POP909
+3位 Wikifonia
+
+KMusicGraphで
+
+
+コード進行
+↓
+メロディ生成
+を行うなら、コード情報とメロディ情報の両方を持っているデータセットだけに絞ると、実質的には次のものがおすすめです。
+データセット	コード	メロディ	曲数	おすすめ
+Nottingham	○	○	約1,000曲	★★★★★
+Wikifonia	○	○	約6,000曲	★★★★★
+POP909	○	○	909曲	★★★★★
+HookTheory	○	○	数万フレーズ	★★★★☆
+McGill Billboard	○	○	約900曲	★★★★☆
+Weimar Jazz Database	○	○	約450曲	★★★☆☆
+1. Nottingham Dataset
+最もおすすめです。
+データ例
+
+
+Chord:
+C G Am F
+ 
+Melody:
+E G C G
+B D G B
+A C E C
+A C F A
+学習用途
+
+
+入力
+コード進行
+ 
+出力
+メロディ
+がそのまま作れます。
+KMusicGraph向け
+
+
+AI Melody Generator
+のプロトタイプならまずこれです。
+2. Wikifonia
+かなり優秀です。
+内容
+
+
+Lead Sheet
+=
+コード
++
+メロディ
+形式
+
+
+MusicXML
+曲数
+
+
+約6,000曲
+データ例
+
+
+Code:
+C | Am | F | G
+ 
+Melody:
+E G A G
+A C E C
+Nottinghamより曲数が多いです。
+3. POP909
+近年の音楽AIで非常によく使われます。
+構成
+
+
+メロディ
+コード
+ベース
+ドラム
+が分離済み。
+例
+
+
+Chord:
+C G Am F
+ 
+Melody:
+E G C G
+特徴
+
+
+J-POP
+C-POP
+現代ポップス
+寄りです。
+ゲームBGMにも相性が良いです。
+4. HookTheory
+作曲理論寄りです。
+内容
+
+
+コード進行
++
+メロディ
+を分析済み。
+例
+
+
+I V vi IV
+ 
+↓
+ 
+E G C A
+学習というより
+
+
+コード進行辞書
+として使いやすいです。
+5. McGill Billboard
+ポップス研究では有名です。
+内容
+
+
+コード進行
+メロディ
+付き。
+収録例
+
+
+Beatles
+Queen
+など
+のアノテーションデータ。
+コード進行予測にも向いています。
+6. Weimar Jazz Database
+ジャズ特化。
+内容
+
+
+コード
++
+メロディ
++
+ソロ
+向いているもの
+
+
+Jazz
+Fusion
+向いていないもの
+
+
+RPG
+ゲーム音楽
+KMusicGraphなら
+私なら次の順番です。
+Phase1
+
+
+Nottingham
+だけで実装。
+Phase2
+
+
+Nottingham
++
+POP909
+へ拡張。
+Phase3
+
+
+Nottingham
++
+POP909
++
+Wikifonia
+へ拡張。
+Phase4
+生成したゲーム曲を追加学習。
+個人的なおすすめ順位は
+
+
+1位 Nottingham
+2位 POP909
+3位 Wikifonia
+です。
+特に POP909 は「コード・メロディ・伴奏パート」が整理されているため、将来 KMusicGraph で Melody Generator だけでなく Bass Generator や Drum Generator も作る予定なら非常に価値の高いデータセット です。
+
+
+
+
+
+
 あります。むしろ メロディ生成AIの学習では MIDI データセットが主流 です。
 KMusicGraph のようなツール開発であれば、まずは MIDI ベースの学習データを使うのがおすすめです。
 有名な公開データセット
