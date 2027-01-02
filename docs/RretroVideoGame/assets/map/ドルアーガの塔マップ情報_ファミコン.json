@@ -1,0 +1,3709 @@
+{
+  "schema_version": 1,
+  "game_title": "ドルアーガの塔",
+  "target_platform": "Famicom",
+  "rom_reference": {
+    "title": "Druaga no Tou (Japan)",
+    "crc32_without_header": "EB764567"
+  },
+  "source": {
+    "project": "Futagamen - Famicom map / Druaga notes",
+    "license": "GPL-3.0-or-later",
+    "references": [
+      {
+        "title": "Druaga Famicom notes",
+        "url": "https://github.com/sayonari/futagamen/blob/db721d2e88cd361adc36c93a2912fba397767a14/games/druaga/NOTES.md"
+      },
+      {
+        "title": "Maze generation algorithm",
+        "url": "https://github.com/sayonari/futagamen/blob/db721d2e88cd361adc36c93a2912fba397767a14/games/druaga/mazegen.py"
+      },
+      {
+        "title": "ROM RAM verification script",
+        "url": "https://github.com/sayonari/futagamen/blob/db721d2e88cd361adc36c93a2912fba397767a14/games/druaga/verify.py"
+      },
+      {
+        "title": "Maze rendering and wall decoding",
+        "url": "https://github.com/sayonari/futagamen/blob/db721d2e88cd361adc36c93a2912fba397767a14/games/druaga/theme/app.js"
+      }
+    ]
+  },
+  "coordinate_system": {
+    "origin": "top_left",
+    "x_axis": "right",
+    "y_axis": "down",
+    "unit": "room",
+    "playable_grid": {
+      "width": 16,
+      "height": 7
+    },
+    "cell_wall_mask": {
+      "encoding": "one hexadecimal nibble per room",
+      "bit_1": "north_wall",
+      "bit_2": "east_wall",
+      "bit_4": "south_wall",
+      "bit_8": "west_wall",
+      "set_bit_means": "wall"
+    },
+    "rom_pillar_wall_nibbles": {
+      "width": 16,
+      "height": 8,
+      "index": "row*16+column",
+      "address": "$0100+index",
+      "stored_value": "low 4 bits",
+      "bit_1": "up",
+      "bit_2": "right",
+      "bit_4": "down",
+      "bit_8": "left",
+      "note": "ROM pillar grid; internal pillars are rows 1-6 and columns 0-14."
+    },
+    "treasure_condition_target_note": "一部の階の通過地点。Futagamen app.js の SPOT を読み、元の [row,column] を [x=column,y=row] に変換。座標は0始まり。"
+  },
+  "maze_generation": {
+    "algorithm_source": "Namco PRG $C668 onward, transcribed in the cited repository; deterministic from floor number.",
+    "conversion_to_cell_wall_masks": "Same wallRight/wallDown calculations as the cited app.js; outer boundaries are walls.",
+    "verification_status": "The cited NOTES.md reports RAM matches for floors 1-59. Floor 60 is derived from disassembly and is not RAM-verified. This dataset was not independently checked against a ROM."
+  },
+  "placement_semantics": {
+    "player_start_key_door": "Their coordinates vary by playthrough and are read from the running Famicom game; this file does not assign fixed per-floor coordinates.",
+    "player_start_ram": "$0600-$0602 (X high, X low, Y); X is 24 greater than player X.",
+    "key_ram": "$0608-$060A (same encoding).",
+    "door_ram": "$AC=column, $AD=row.",
+    "enemy_positions": "Not present in the cited map extraction data; null means unavailable, not absent."
+  },
+  "floors": [
+    {
+      "floor_id": 1,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "b95551393b95153b",
+        "82953e868443c786",
+        "eac7a943abb87b87",
+        "bad546be842a9683",
+        "a8557d2d6baead2e",
+        "c079150156856d07",
+        "d6d6c7ec55457d47"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4000004044000040",
+        "16aac414112c2c10",
+        "452c792d6ec3ed2a",
+        "d7a916c511569528",
+        "53aae9796c556940",
+        "12eab83a9539783a",
+        "86942c42a92af82a",
+        "0101011000001000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 2,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9557955795555513",
+        "a9512bb9691557ee",
+        "82d2c42ad2ed3b97",
+        "aabe914414554043",
+        "ec07ec3d6d13903a",
+        "956d516bd56aeeaa",
+        "c5557c5455547d6e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004000400000000",
+        "6aa96ee96aaaac40",
+        "16841156946aefb8",
+        "47c7a81383b81128",
+        "513d42e86aae82c2",
+        "b86bb87eb8454450",
+        "2abac293aa93f952",
+        "0000100000001010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 3,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d5153d511557d117",
+        "b92d0152ebbd5687",
+        "ae83aebc3ac17d07",
+        "c3ae85296c387bab",
+        "d42d47ae912a902a",
+        "b92d13c56ac06e82",
+        "c6c56ed5547c57ee"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000400000040002",
+        "e8683a846eeb8428",
+        "543c46c3d53ae928",
+        "3d45397853c2fc6a",
+        "81792c56b8569152",
+        "e87aad3944114410",
+        "143847aa93c2bd42",
+        "0100110000100110"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 4,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "91793d17d1795153",
+        "a87e810154547a92",
+        "a8796eec57bb96aa",
+        "aebc17bd552aad6a",
+        "85412d0395404792",
+        "87d6a96aed3c57ae",
+        "c557c6d47d455547"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040400400400000",
+        "42d4382b8292c680",
+        "52f94442aeee9540",
+        "56d2bffaa9556950",
+        "3938693ea8113e90",
+        "2e8478456ac2ad40",
+        "2bad1693f83aa93a",
+        "0001010010000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 5,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "915157bbd53bd513",
+        "aeb85500154293ea",
+        "abae97aea97eac56",
+        "aaa96d0786952d17",
+        "c006d107852d2943",
+        "d2ebd2abebab86d6",
+        "d456d6ec546c4557"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000044400440000",
+        "46c2a913a817ac40",
+        "7d56ac446ac54390",
+        "5579693d16b97aa8",
+        "1116b82d2968782a",
+        "846f846d6c7c1682",
+        "8397855391512baa",
+        "0001011000100000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 6,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d3b9793955515393",
+        "92c29686d556bc2a",
+        "ac3aad6d53916bea",
+        "87ac413bd2ec3852",
+        "ad47d2e8547946d2",
+        "c511505293945792",
+        "d56c7ed6ec4557ee"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0440404000000402",
+        "85169416aa86c140",
+        "43c5696baea97c50",
+        "3c513afe8542d390",
+        "693e845383f81680",
+        "3aab8396ae92af82",
+        "a842c685412aad42",
+        "0010110110000110"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 7,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "97bb955179515153",
+        "852c47d0547ababe",
+        "87815556d1568003",
+        "c3ec3d15147d6eea",
+        "bc538387c17bd112",
+        "c3beaeed3c5696ea",
+        "d445457d4555457e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0444000040000000",
+        "29512e8292c6c6c0",
+        "2c3aab86aa951138",
+        "2d42eaab82e94442",
+        "c3bc3c2c2afebb90",
+        "3ec5456bc2978442",
+        "81393bf83aa92bd2",
+        "0000001000000010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 8,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "b951515393d15553",
+        "a87c3c786c52bd3a",
+        "ae9787bebb96852a",
+        "816d4169046d6bae",
+        "ae955692c39392ab",
+        "838557ac782eaaaa",
+        "ec4557c57ec56c46"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4000000404000000",
+        "52c2c2c14386eac0",
+        "56bc3ed6fe853850",
+        "3969297911696c50",
+        "46ba86942ebe9578",
+        "3d2aad43c1454550",
+        "412aad3ad4395112",
+        "1000010011001000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 9,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "91517d5151579553",
+        "e87c53d2d47d417a",
+        "94557c781579507a",
+        "ad539156ad52d6ba",
+        "c1546813c7b83d02",
+        "d053beac152ec3ea",
+        "d47c6d6d6d4556d6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000400000040000",
+        "42c2be8682e92ac2",
+        "92bac3c3aafa82d0",
+        "6aaeba946a9686d0",
+        "3a8142ad3ec3e912",
+        "82aed443a9543c42",
+        "82c17978683b8792",
+        "0010101010000100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 7.5,
+          "y": 0,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 10,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "97d51517bbd17d53",
+        "ab95690544143d12",
+        "82c3d6857947c52e",
+        "aa941787b87d17c7",
+        "e847c7ed04114157",
+        "94555117a9687ad3",
+        "c5557ec7eed47c56"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0400000444004000",
+        "6fa868291382fa80",
+        "152e942ae82c3840",
+        "4783ad2ed2ebac38",
+        "512c2d6912b82baa",
+        "92ababbc6842c6a8",
+        "2aaac42d5692d382",
+        "0000110111001000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 11,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d15139553bb97917",
+        "92bec6bd6c2ad2c3",
+        "aac515295502d03a",
+        "ac7bad047bac7aae",
+        "c1102b8792c116ab",
+        "96eec2eba87ac782",
+        "c7d554546c7c7d6e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000400044404002",
+        "86c416e851569428",
+        "453ba97ab81783c0",
+        "53ec6812ec43c450",
+        "3a917c2e953a957a",
+        "8444156d43c42d10",
+        "2fbb839152d3e942",
+        "0100000010101010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 12,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9139553bb979517b",
+        "aec6bd6802bad452",
+        "81152d56ea803d12",
+        "aeabed39142ead6a",
+        "8386956aebc387ba",
+        "aae9415692bea92e",
+        "ec547c57ec4546c7"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040004440400040",
+        "4416e85116d68290",
+        "3ba97a944513ea80",
+        "446c7aeb91447840",
+        "3d17b8546c3d3ed0",
+        "45692a9797c56950",
+        "5392c2ad4139143a",
+        "1000100110000100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 13,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "bb97939555153913",
+        "c001686d556bc2ae",
+        "beaed6957bd2beab",
+        "c1417d017c3c2bc2",
+        "d2b8392c57854052",
+        "946ac6a939457e92",
+        "ed56d56ec45557ee"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4404040000004000",
+        "1129416aa86c1442",
+        "c44696baee97c578",
+        "393be92ad3c17d12",
+        "86c2f842bc381382",
+        "8154147ae92ac680",
+        "6a97a95412aabd42",
+        "1001001100000110"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 14,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9557955157955157",
+        "855543d479453c53",
+        "a9393ad116bd6916",
+        "c2eaac7e8147d687",
+        "d07aad11687d1143",
+        "9012c7eed013aaba",
+        "eeec555556eeeec6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004000004000000",
+        "2aa92e82e92ac2a8",
+        "6aeac7aa96e87a80",
+        "145453c4293e942a",
+        "83d57ab942eba92a",
+        "82953c4692bc46c0",
+        "4443abbb84455512",
+        "1110000001111100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 15,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9515555579551513",
+        "c3c557b95057ed2e",
+        "b8555140785553c3",
+        "c053ba9296957ad2",
+        "d696aeaae9457c3e",
+        "b90547ea96953d2b",
+        "c6ed55546d47c546"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000000040000000",
+        "2c2aaeea92ac6842",
+        "c3aaa912c2abbc38",
+        "12aec68696aac782",
+        "86855545692ad3c2",
+        "e9293d5796aaf878",
+        "146aab91692c3812",
+        "0110000010010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 16,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "bd53bd1557b95117",
+        "87d2a945110692c3",
+        "8116a87beec3ea96",
+        "aec52ab8113abeeb",
+        "8797aaaeeaeaa952",
+        "c56d2ec1529446be",
+        "d55545547c455547"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4004400004400000",
+        "3e85782aa9168428",
+        "2b8552ec442d4780",
+        "442956d3bbc7d568",
+        "3fac555444557b90",
+        "2969553b979116c2",
+        "aab83b82c12aa93a",
+        "0000000010000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 17,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "917d51393bbd53bb",
+        "ae9512c2c44392c2",
+        "816bec3a957c287a",
+        "ee94152c6d13ee96",
+        "9387c3c515285543",
+        "aae916bbc7ac17ba",
+        "ec56c546d56d456e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040004044400440",
+        "46ba8414113e8510",
+        "396c43c7aac143c0",
+        "4693b8516abc5692",
+        "bd2c2c3ab843b928",
+        "456b87ec2c52aec0",
+        "53942917a9782952",
+        "1001000100100010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 18,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d113d3d511155393",
+        "96a87c17eac3beae",
+        "ebaab96bbc384783",
+        "92ac6c5281687baa",
+        "a8453d52aeb8542a",
+        "e87d0556ab82d3ea",
+        "d6d5455546ec7c56"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004040000000402",
+        "8443c3ac442ec540",
+        "6d56f86fd3c13d3a",
+        "955152953852ed40",
+        "413afa8546d29150",
+        "52e83a857d16ac52",
+        "96b82aa91543c392",
+        "0100000001101000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 19,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "97bb97bbd157953b",
+        "c52807829453ad42",
+        "bbc2c7e847d42d16",
+        "aa90579417d3e96b",
+        "c2aa9503c3b87a92",
+        "d06c07aab82c146a",
+        "d457ed6ec6ed47d6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0444044400040040",
+        "29512d1782ad6812",
+        "ec142d412e817a80",
+        "5783af92afac7868",
+        "1546a92c2fc3d692",
+        "81512c47c1529142",
+        "82bc695514782e92",
+        "0001101101100100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 20,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "b951555155153913",
+        "c0787d503d6bc2ae",
+        "ba9693bea9547eab",
+        "c2e96c6d6abd1506",
+        "bc16955512ad43ab",
+        "812d6b93aec156c2",
+        "eec5546ec556d556"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4000000000004000",
+        "12c2ea82e86c1442",
+        "c696bec47a93c578",
+        "1569417956eab912",
+        "c396baba95782c68",
+        "38696eac453a8510",
+        "443a91453b86ab82",
+        "1100001100010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 21,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "bbd53b9793955513",
+        "c2912c29686d556a",
+        "bc2ac3aad6d53916",
+        "abe87ac413bd2ec3",
+        "a83ad4792e854796",
+        "8284555685293947",
+        "eeed55556d6ec457"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4400440404000000",
+        "17a85169416aa842",
+        "c1443c5696baea90",
+        "7c53c513afe85428",
+        "53d693e845383f80",
+        "1413aa94396ae928",
+        "456aaaa9685412aa",
+        "1110000010110000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 22,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "957953d539179397",
+        "853ad43bc2c7e847",
+        "ad42d16a903d3853",
+        "ad3ed296aac7a87a",
+        "838178412c514296",
+        "eae816d2c7d6baab",
+        "d6d6ed5455556ec6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040040040040400",
+        "2ad683ec142d4128",
+        "6817a85783ebd2a8",
+        "7ac78695443c52c0",
+        "3c3bc12953a91690",
+        "454296843e86c56a",
+        "97946b83aba95512",
+        "0101100000001100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 23,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d151553913d3bd53",
+        "907ebbc2ac3c2bd2",
+        "aebd283e87ad0412",
+        "c56bc2c12d4787aa",
+        "957c12d2ed1787ea",
+        "85556e969507ad56",
+        "ed5555456d454557"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000004004044002",
+        "82c6ec1443c17e80",
+        "46f953c53c781380",
+        "397c1439693c2c42",
+        "aad387847aad2d50",
+        "2ab84787b82d6b90",
+        "6aaab92968293aaa",
+        "1000000010000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 24,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9179791151793d17",
+        "ac543eaebc3ead07",
+        "8553c385296903ab",
+        "ad3e9447ae92ea82",
+        "c7c5697d41683c6a",
+        "9515501552d6ad3a",
+        "c7c57ec57c7d47c6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040400000404000",
+        "4292d446c2d47828",
+        "3aac3d3978793c68",
+        "6ac7812c56944510",
+        "3c396ae93943d142",
+        "abaa92ba86947ad0",
+        "2c2ac42ac3e93c12",
+        "0100110010100100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 25,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "b9117bb955155513",
+        "aaaebc02938797ee",
+        "828547aeac012957",
+        "eaebb94787aec6bb",
+        "9054443d6d6d53aa",
+        "aed53ba979515046",
+        "c5556c4456d47c57"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4000444000000000",
+        "5446d116ac2eac40",
+        "15393c4541296bb8",
+        "456ee93d3c4416ea",
+        "939112e9697bad50",
+        "46aaec7afaba8110",
+        "3ba851129682c2aa",
+        "0000100001001000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 26,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d13d117d51517bbb",
+        "d2c16c5396d43a86",
+        "903c13bc2d510403",
+        "aeed6e856d3e83ee",
+        "8553bd0557ad6853",
+        "8796a96d1545383e",
+        "c7c7c4554557eec7"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040004000004442",
+        "843842be8682d512",
+        "83c2bec16ba81128",
+        "447845387ac42c40",
+        "3bbef92abc7943b8",
+        "2e85786aa93ad2c0",
+        "2d2d12b82aac543a",
+        "0101000000011100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 27,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "979393d511151513",
+        "c56aec13aea96bae",
+        "913abbac07ae92c3",
+        "aac406ad03ebac3a",
+        "a853a96bec1447ea",
+        "aabeae92b92d3912",
+        "eec5456c46c546ee"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0404040000000000",
+        "294543ac44686c42",
+        "aad7fc413d569538",
+        "441115782d7d43c0",
+        "53ac697c43913c50",
+        "56c55697f86aeb90",
+        "5539394114381442",
+        "1100001001000110"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 28,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "b97bb9795117d513",
+        "82902ad6d2eb912e",
+        "aaaec4397ad42ec7",
+        "ac6b93c6d07b853b",
+        "8550683950502b82",
+        "87d6be82bed2a82e",
+        "ed55456c457eeec7"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4044404000040000",
+        "16915696846fa840",
+        "454413ebc7914438",
+        "517fac1693ec3be8",
+        "3a9143eb82916c10",
+        "2e86d416c6845140",
+        "6ba939413bc5543a",
+        "1000001000111100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 29,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "91557d117911517b",
+        "ae93d56c3eaeb87a",
+        "c3ead17943a9287a",
+        "d03c10547842ee92",
+        "92856ed51478516a",
+        "aaad17bbc57abad6",
+        "eec7c5445556c457"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000400040000040",
+        "46aeb842d446c2d0",
+        "3d47aaf83d7952d2",
+        "83d38292c1145692",
+        "843846aa92c3b940",
+        "456abfec2ad6c690",
+        "553c2913aa9513aa",
+        "1101000000010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 30,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d3b95157d13d1557",
+        "90007c5152c54157",
+        "aeac517ebc3d1457",
+        "e92b96d12be94397",
+        "d2aaed16c2903ec3",
+        "96c6d569542ac7d2",
+        "c55557d457ec5556"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0440000400400002",
+        "8112c2ab84382aa8",
+        "4442bac6c3ea82a8",
+        "797e86b97c782eaa",
+        "94556b841792c52a",
+        "8517b86b81443f80",
+        "2babae92ac53ab82",
+        "0000010001100000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 11,
+          "y": 1,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 31,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d51393917bb95157",
+        "d3aee868502abc53",
+        "d2ab96d2bee8017e",
+        "d06ac57803baec53",
+        "92907d56ec287b92",
+        "ac2e953915043c6a",
+        "c7c547c6c7ed457e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004040044400002",
+        "ac4541429156c2aa",
+        "857f9696c4513ac2",
+        "81552bc13fd442ba",
+        "8693ea944153fe80",
+        "4146baebb812d140",
+        "3c392c142c683ad2",
+        "0100010101100010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 32,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9179115155791113",
+        "ac56ee92d116eeaa",
+        "a9513bac52ebbbaa",
+        "e87ac6ad54502c2a",
+        "969691413d16a92a",
+        "a943aebaabebeaee",
+        "ec7c47c6c456d457"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040000000400000",
+        "42944686aa944440",
+        "7aabfd43846ffd50",
+        "52c4157a83915152",
+        "9697a93aea847850",
+        "692d46c47c6d5450",
+        "52c13d15139793ba",
+        "1010010100010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 33,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "bbd5395117951793",
+        "a85382bac56d03ae",
+        "a8782ec0553beac3",
+        "847ec796d3ec3c16",
+        "ad5397c57817abc3",
+        "c39445117e83a83a",
+        "d6ed556c556c46c6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4400400004000400",
+        "53ac16c429682d40",
+        "52c14513aafc4538",
+        "12d43f86ac53d380",
+        "6abfad2bc3bc7c28",
+        "3e812baad42d53c2",
+        "856aa842b9411412",
+        "0110001000100100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 34,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "97d1555515579113",
+        "8114157d05396eea",
+        "aa87c3d503c05392",
+        "aac7d2d1687ebaae",
+        "aebbbe96bc53aeab",
+        "ed40416b815007c2",
+        "d556d47c6c7eed56"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0400000000040000",
+        "2b82aae82ae94440",
+        "442c2eb82c12bf90",
+        "552f87a843c6c540",
+        "57efc786d2bd5578",
+        "7911396d3a813d12",
+        "ba8682d142c46b82",
+        "0001001010111000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 35,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d15397b9795117d3",
+        "d038692ad692ed12",
+        "96ea9680556a97aa",
+        "abbec3eed3bc692e",
+        "c06b903952c396ab",
+        "94146e8078546942",
+        "c7c57d6ed6d556d6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004044040000402",
+        "82c1695696846b82",
+        "84569413a947bc40",
+        "6fd52d46aed16950",
+        "117f83fb853e947a",
+        "82914412c3816910",
+        "2c2af94696aa9682",
+        "0100101101000100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 36,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9515795515555553",
+        "ad4796d38153d53a",
+        "81790116e87857ae",
+        "ec56eaed52d29547",
+        "b93b92d1103e83bb",
+        "82c02abeae816802",
+        "ec7eec6d6d6c7eee"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000400000000000",
+        "682e96ac2aaeaac0",
+        "3ae92b8542c3ac50",
+        "4294446b9696a93a",
+        "faef97ba83c52ee8",
+        "141147c444394110",
+        "43c451797942d442",
+        "1011101010101110"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 37,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9153d511155393bb",
+        "e87abbeac17eac46",
+        "babaac147c552913",
+        "aac2c381797b86aa",
+        "82d6b86e929443ea",
+        "ec53ac17e86d3ed2",
+        "d5544547d457c556"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004000000040440",
+        "42c7ec442ac54112",
+        "d6d55393c2b97aa8",
+        "55153c2afaec1440",
+        "1787c14696912d50",
+        "43ad52bd416ac792",
+        "ba81382f92bc3b82",
+        "0000000100010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 38,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d111515113d3953b",
+        "96ea96bae8102946",
+        "83bae92c3aeea857",
+        "aaae92c3ac13ac7b",
+        "e803aebeebaec156",
+        "d6e843a93c2b903b",
+        "d5547c46c546eec6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000000004040042",
+        "844686c443816810",
+        "2fd56953d44452a8",
+        "4557943c53bd52e8",
+        "513d47c57c453a92",
+        "94413d7bd17f82ea",
+        "ab92c11438154412",
+        "0000100100011100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 39,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9517d51515795517",
+        "c3c53d2d47d057c3",
+        "d057c785157817ba",
+        "96d53907ad52ed06",
+        "c3d146c3c796d103",
+        "b8507b945143beaa",
+        "c6d456ed547c6d6e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004000000400000",
+        "2c2be8682e92ac2a",
+        "83ac3c3aabc2afc2",
+        "86abe92c6a946910",
+        "2fa8142d3e87b82a",
+        "c382ef83a92fc440",
+        "1682956a82c17952",
+        "0100011000101010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 40,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "bd5391793953bd17",
+        "857aac7ec4784107",
+        "87d2a955397aba83",
+        "ad1004794296c2ae",
+        "abee839696c3beeb",
+        "80556aad453c293a",
+        "eed556c557c546c6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4004004040044000",
+        "3ac542d412c13828",
+        "2e957abbead6c428",
+        "6b8112e816951540",
+        "7c442e96852fc578",
+        "13b945692bc17bd0",
+        "46aa953aac381412",
+        "1100010001000100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 41,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "915515539397bbbb",
+        "ae97853eac47c046",
+        "c1696bc52913d43b",
+        "929696d542aab942",
+        "aeabab9552ec407a",
+        "c3c6a86d3e957eba",
+        "d4556c57c5455546"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000000404044440",
+        "46ac2ac5412d1110",
+        "39696c397aaf82ea",
+        "869697a81447e810",
+        "456d6faa855112c0",
+        "3d15516ac7bac6d2",
+        "83a952bc392ab912",
+        "0000100100000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 42,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d393d5111515113b",
+        "d2ea952ea96baeaa",
+        "943aa903ae92c386",
+        "87c42aaee92c3a83",
+        "ad13aee93aabeeae",
+        "c3aea956aec05543",
+        "d447c6d54554557e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0404000000000042",
+        "8547a844686c4452",
+        "83d5683d56953d10",
+        "2c1154457943c528",
+        "6bac557bd47c5540",
+        "3c457b945513b93a",
+        "813d16a93b82aac2",
+        "0001010000000010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 43,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "953d51557955157b",
+        "87c79415543d47ba",
+        "839543ad55455146",
+        "aea956c3d1557ad3",
+        "81287b9050553c7a",
+        "eaaed2eed079457a",
+        "d6c57c5556d45556"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040000040000040",
+        "2c3e82aa92e82ed0",
+        "2fa92c6aa83aa910",
+        "456a853eaaaac6a8",
+        "3952ef8382aad3c0",
+        "4456954682e83ad2",
+        "953bc3bb8692aa92",
+        "0100100001000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 44,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "bd51517bbd17d53b",
+        "a956905441417d42",
+        "807d6c17bc3c53d2",
+        "ac57b9694543bc7a",
+        "c1116ed451784556",
+        "92e8157bd0785153",
+        "ec7ec57c56d6d47e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4000004440040040",
+        "7a868291382be810",
+        "12e942aec2c2be80",
+        "42bef869383ec3c0",
+        "3aa95692aac13a92",
+        "8442bbee82d2aaa8",
+        "43d42ad3869682c2",
+        "1011001001010010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 45,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "95513d117d51517b",
+        "ebbac52c1796d43a",
+        "b8403d03ad2d5106",
+        "843eed6e8547be87",
+        "ad43d3d14157ad43",
+        "857c7a92d479413a",
+        "c55556ec5556d6ee"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000400040000040",
+        "6ec43842be8682d2",
+        "d113e83c696ba810",
+        "12c47845383ec428",
+        "683fbeb92aad7928",
+        "3ac3c78682e93ac0",
+        "2aba9543aa968452",
+        "0000011000010110"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 46,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d11555397b9393bb",
+        "d687bba812ac2ec2",
+        "950546eae8296d3a",
+        "eb87b916d2ac5142",
+        "d0054683d6c57c7a",
+        "d687d3a857bb97ba",
+        "d54556eed5444546"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000004044040442",
+        "842eec5295414512",
+        "a929155441787bc0",
+        "6c2eeb979452b812",
+        "9129142f853ac2c2",
+        "842ead43afeebed2",
+        "a92b8556a9112912",
+        "0000011100000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 0,
+          "y": 0,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 47,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d17d51517bbd17d3",
+        "d2b956905441417a",
+        "d002bd6857947c52",
+        "d2ea87b87d05553e",
+        "bc3ac12ed1451787",
+        "87e812c17ad54787",
+        "c556ec7c7c557d47"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040000044400402",
+        "86fa868291382bc2",
+        "8116e942ae82c292",
+        "84453ed2e92abac2",
+        "c3d52956b82aac38",
+        "3c53843bc6a82d28",
+        "2b9443c2d3aae92a",
+        "0001101010001000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 48,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "915155515551393b",
+        "aeb83d543d56c2aa",
+        "852aebd3abbd3e86",
+        "87ae9456ec0107c3",
+        "ad45695553aaebd2",
+        "c393d693bc685416",
+        "d46c556c6d56d547"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000000000004040",
+        "46c2ea82ea841450",
+        "39547eac7eebc510",
+        "2c57938551383d28",
+        "69396aabbc446f80",
+        "3eae96aec1539382",
+        "8143a9417a96a82a",
+        "0010001010010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 0,
+          "y": 0,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 49,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "b911391151539793",
+        "aaeec2a83e942bae",
+        "aad152aeebc7a807",
+        "86947ac7d07b8287",
+        "ad2bb817b83aea87",
+        "83ec06e906c2d2eb",
+        "eed54556c7d6d456"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4000400000040400",
+        "54441442c6816d40",
+        "57bb85547d2c5138",
+        "1782c53f93ed1428",
+        "696ed3afc2d54528",
+        "3c51146914179568",
+        "47b82b942f878392",
+        "1100000101010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 50,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "95551579393d5117",
+        "857bad12ea87d6c3",
+        "813ac7ac12ad1552",
+        "aac01507aec7ad52",
+        "aad2eb8781512d52",
+        "ea947aebe87aabbe",
+        "d6c55456d6d6c447"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000004040400000",
+        "2aec6a94543e8428",
+        "2ad53c43956bab80",
+        "4413a93c453c6a80",
+        "57846c2d3ba97a80",
+        "5783d56d42c47ec2",
+        "952a93979695113a",
+        "0100000101010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 15,
+          "y": 0,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 51,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d5115539397bbbd3",
+        "956853eac4786812",
+        "8796bad43916baea",
+        "a969681542c542ba",
+        "aababec7d07d3e86",
+        "ac6ac17b903bab87",
+        "c556d4546ec6c447"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000004040444402",
+        "a842ac5412d15380",
+        "2e96c793ea96d440",
+        "696953a8142917d0",
+        "56d6d42e83eac510",
+        "51553bef82fc7d28",
+        "3a9782914415112a",
+        "0001000011010000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 52,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9117d51517bbd17b",
+        "aac5516ba9405056",
+        "a83956d42c3c7817",
+        "eeec1397c3c17ac3",
+        "95552c47d416bc3a",
+        "c13bc11513e947ea",
+        "d6c6d6c7eed45556"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0004000004440040",
+        "442ba86c69138290",
+        "53ea869152c2c2a8",
+        "5452afac3c3ad42a",
+        "bbb8412f8386d3c0",
+        "2aec3aabac693c52",
+        "8417842c4792ab92",
+        "0101010111000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 53,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "93d117d51517bbd3",
+        "ac16c5396d43a852",
+        "c3853d02d5146c3e",
+        "92c7e96c3bc1556b",
+        "ac3956d106d453d2",
+        "87a87d52c57b9412",
+        "c7ec557c5556c7ee"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0400040000044400",
+        "43842be8682d5380",
+        "3c2be816ba8152c2",
+        "852c7843ec2ab878",
+        "43eb96b81782ae90",
+        "3c52eb842bee8380",
+        "2d52bac3aa952c42",
+        "0110001000010110"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 8,
+          "y": 5,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 54,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d3951391515393d3",
+        "946be86c3c786c16",
+        "c7d2943943be97ab",
+        "b97aebea94690546",
+        "ac107c52abd68117",
+        "87ae9556ea916ec3",
+        "c545455556ec57d6"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0400040000040402",
+        "816c4142c2c14380",
+        "2e9792f83ed6bc6a",
+        "ebc56c5681792910",
+        "5293d3956e942aa8",
+        "3c46ba8557a94428",
+        "29392aab9542bf82",
+        "0000000001100100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 8,
+          "y": 1,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 55,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "97915539397bbbd3",
+        "856c53eac47c4292",
+        "83d3d2907939542a",
+        "ea96d42c7ea87d2a",
+        "bc29556b93aad3ea",
+        "a96815786c003816",
+        "c47ec5547d6eeec7"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0400004040444400",
+        "2942ac5412d11780",
+        "2ebe8793eafa8140",
+        "47878142d452e852",
+        "d16ba87ebd56bc50",
+        "7852aad14113c390",
+        "12d42a92f844542a",
+        "0011000010111100"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 56,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "b979153917b9157b",
+        "86d2ebc2e9468552",
+        "853c147c1053c13e",
+        "ababab97aebe9287",
+        "86c2ea85452d6eeb",
+        "c53c52ad53ab9792",
+        "d547d44556c4456e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "4040004004400040",
+        "16946c1469142a90",
+        "2bc393c392ad2ac0",
+        "6c7c6ebc46c78438",
+        "1515552939794568",
+        "2bc3956aac7ebf92",
+        "a83e813a85112942",
+        "0001000001000010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 57,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "9551391515393d17",
+        "e97ec2c3c7868543",
+        "b87952babbe96b96",
+        "843ebe844696d2ab",
+        "e907c501394796ea",
+        "96ed152ea857817a",
+        "c55547c7ec556c56"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0000400000404000",
+        "6ac4142c2c14382a",
+        "d2fb87c7ed696e80",
+        "12d6c51117969568",
+        "683d392ae92f8552",
+        "946ba84452ad2bd0",
+        "2bb82c3d52a94292",
+        "0000010110001000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 58,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "979791151793d17b",
+        "c16beaeb87e816ba",
+        "bc50385287be8502",
+        "8556843aed4143ea",
+        "ad1383ec17bc7eba",
+        "abac687d07c53b86",
+        "c6c57ed545554447"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0404000004040040",
+        "296d446c2d4386d2",
+        "c293d3952fd42910",
+        "3a8412c569392c40",
+        "6aad2c53bec2c7d0",
+        "7c4143f82d3afd10",
+        "153ad6b82ba8112a",
+        "0100110000000000"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": [
+        {
+          "x": 8,
+          "y": 5,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "coordinate_order": "x,y"
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "coordinate_order": "x,y"
+        }
+      ]
+    },
+    {
+      "floor_id": 59,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d17d155515579113",
+        "9291055781552eea",
+        "a86e85392c3d2bd2",
+        "ac17ed2aabeb86ba",
+        "a96d53ea82d2eb86",
+        "eeb91412eed01683",
+        "d546c7ec5556ed6e"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "0040000000040002",
+        "86b82aac2aa94440",
+        "41442ae942e87f90",
+        "52bd68547c7c17c0",
+        "786bbc5517956d10",
+        "56fa83954783952a",
+        "b9142c43bb846942",
+        "0001011000011010"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "source_reported_ram_match",
+      "treasure_condition_targets": []
+    },
+    {
+      "floor_id": 60,
+      "width": 16,
+      "height": 7,
+      "cell_wall_masks": [
+        "d555555555555553",
+        "d555555555555552",
+        "d555555555555552",
+        "d555555555555552",
+        "d555555555555552",
+        "d555555555555552",
+        "d555555555555556"
+      ],
+      "rom_pillar_wall_nibbles": [
+        "aaaaaaaaaaaaaa82",
+        "aaaaaaaaaaaaaa82",
+        "aaaaaaaaaaaaaa82",
+        "aaaaaaaaaaaaaa82",
+        "aaaaaaaaaaaaaa82",
+        "aaaaaaaaaaaaaa82",
+        "aaaaaaaaaaaaaa82",
+        "aaaaaaaaaaaaaaaa"
+      ],
+      "placements": {
+        "player_start": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0600",
+            "$0601",
+            "$0602"
+          ]
+        },
+        "key": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$0608",
+            "$0609",
+            "$060A"
+          ]
+        },
+        "door": {
+          "coordinates": null,
+          "availability": "varies_by_playthrough",
+          "ram_addresses": [
+            "$AC",
+            "$AD"
+          ],
+          "coordinate_order": "column,row"
+        },
+        "enemies": {
+          "coordinates": null,
+          "availability": "not_recorded_in_reference"
+        }
+      },
+      "verification_status": "disassembly_only_unverified",
+      "treasure_condition_targets": []
+    }
+  ]
+}

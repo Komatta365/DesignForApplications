@@ -1,0 +1,3420 @@
+{
+  "schema_version": 1,
+  "game_title": "ドルアーガの塔",
+  "target_platform": "Arcade",
+  "source": {
+    "title": "ゲームプログラマの落書き帳：ドルアーガの塔 解析情報 - 各階の解説",
+    "url": "https://xevi.web.fc2.com/druaga/floor.html",
+    "platform_note": "参照ページにアーケード版と明記。ファミコン版のデータではありません。"
+  },
+  "additional_sources": [
+    {
+      "title": "Druaga floor guide (1-15F)",
+      "url": "https://www24.big.or.jp/~yotchi/druaga/01-15.html",
+      "used_for": "Per-floor enemy type/count listings; the 1-15F guide also states floor 1 key, door, and slime placements depend on luck."
+    },
+    {
+      "title": "Druaga floor guide (16-30F)",
+      "url": "https://www24.big.or.jp/~yotchi/druaga/16-30.html",
+      "used_for": "Per-floor enemy type/count listings; the 1-15F guide also states floor 1 key, door, and slime placements depend on luck."
+    },
+    {
+      "title": "Druaga floor guide (31-45F)",
+      "url": "https://www24.big.or.jp/~yotchi/druaga/31-45.html",
+      "used_for": "Per-floor enemy type/count listings; the 1-15F guide also states floor 1 key, door, and slime placements depend on luck."
+    },
+    {
+      "title": "Druaga floor guide (46-60F)",
+      "url": "https://www24.big.or.jp/~yotchi/druaga/46-60.html",
+      "used_for": "Per-floor enemy type/count listings; the 1-15F guide also states floor 1 key, door, and slime placements depend on luck."
+    }
+  ],
+  "coordinate_system": {
+    "origin": "top_left",
+    "x_axis": "right",
+    "y_axis": "down",
+    "unit": "tile",
+    "cell_symbols": {
+      "#": "wall",
+      ".": "walkable"
+    },
+    "map_grid": {
+      "width": 27,
+      "height": 13
+    },
+    "source_image": {
+      "width_px": 464,
+      "height_px": 288,
+      "map_crop": {
+        "x": 16,
+        "y": 16,
+        "width": 432,
+        "height": 208
+      },
+      "cell_size_px": 16,
+      "sampling_point_within_cell_px": {
+        "x": 8,
+        "y": 8
+      },
+      "wall_sample_rgb": [
+        71,
+        71,
+        81
+      ],
+      "walkable_sample_rgb": [
+        104,
+        104,
+        174
+      ]
+    }
+  },
+  "transcription": {
+    "verification_status": "UNVERIFIED",
+    "method": "各階画像の16x16ピクセル格子の中央色を判定して壁(#)・通路(.)へ変換。ゲーム実機との照合は未実施。",
+    "scope_note": "セル配列は壁・通路のトポロジー。開始位置・鍵・扉・敵などの配置座標は抽出対象外。図中の注記確認用に各階の元画像URLを保持。"
+  },
+  "floors": [
+    {
+      "floor_id": 1,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "#....#..##..........##.##..",
+        "#######.##############.####",
+        "#.##.##.#####.#####.#######",
+        "#..#.##.#...#..#.##..#....#",
+        "##########.#####.#####.##.#",
+        "####.###########.##.##.####",
+        "#..#....#..#..##..#..#..#..",
+        "#.##.#####.##.#############",
+        "####.##.###########.#####.#",
+        "..#..##..#.#..##.##..#.#...",
+        "##########.##.##.#####.####",
+        "#######.##.########.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor01.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "カッパーマトック【重要】\n壁の前で立ち止まってボタンを押すことで壁を破壊可\n宝箱を取る前 1 回、取った後 1 回を超えて使うか、外壁に使うと壊れる",
+        "acquisition_condition": "グリーンスライムを 3 匹以上倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "fixed_coordinates_not_given; floor_1_key_door_and_slime_positions_reported_as_luck_dependent"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "グリーンスライム",
+          "sprite_id": "green_slime",
+          "count": 8
+        }
+      ],
+      "placement_notes": [
+        "The secondary guide says floor 1 key, door, and slime placements depend on luck; it gives no fixed coordinates."
+      ]
+    },
+    {
+      "floor_id": 2,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "..#.....##.#...#.##.......#",
+        "##########.#####.##.#######",
+        "#.##.#####.########.##.##.#",
+        "#..#..#..#..#.##.##.#..#..#",
+        "####.##.#####.##.#####.####",
+        "#############.########.####",
+        "#.##........#..#....#..#..#",
+        "#.#####.#####.##.#####.##.#",
+        "#############.#############",
+        "#.#..#..#..#..##.#..#.....#",
+        "#.##.#####.#####.##.#######",
+        "#######.#####.########.##.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor02.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ジェットブーツ【重要】\n歩行速度が 2 倍になる",
+        "acquisition_condition": "ブラックスライムを 2 匹以上倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "グリーンスライム",
+          "sprite_id": "green_slime",
+          "count": 5
+        },
+        {
+          "type": "ブラックスライム",
+          "sprite_id": "black_slime",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 3,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.########.##########",
+        "#..#.#..#..#..#..#......#..",
+        "#.###########.#####.#######",
+        "##########.###########.####",
+        "#.#..#..##.#..#..#..#...#.#",
+        "#.#####.##.##############.#",
+        "#.#####.#####.##.##.#####.#",
+        "#.#...#.#..#...........##..",
+        "#######.##.##############.#",
+        "#.#####.#####.########.##.#",
+        "#..#..#.##...........#..#.#",
+        "#.##.##############.##.####",
+        "#######.#####.##.##########"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor03.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブヒーリング【重要】\n一度だけ死んでも残ギル数が減らない",
+        "acquisition_condition": "先に出現したブルーナイトを倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "グリーンスライム",
+          "sprite_id": "green_slime",
+          "count": 4
+        },
+        {
+          "type": "ブルーナイト",
+          "sprite_id": "blue_knight",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 4,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "################.##.#######",
+        "#.#...#.#......#.#..#.....#",
+        "#.#####.########.##########",
+        "####.##.##.##.########.####",
+        "#.#...#..#..........##..#.#",
+        "#.##.####################.#",
+        "#.########.##.########.##.#",
+        ".........#..#..#.##.#...#..",
+        "################.##.#######",
+        "#############.##.#####.####",
+        "..#..##....##..#..#.#.....#",
+        "####.#####.########.##.##.#",
+        "#.#################.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor04.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "チャイム【推奨】\nスタートから 128 フレーム（約 2.1 秒）の間、鍵が画面外かつギルが向いている側にあれば効果音が鳴る",
+        "acquisition_condition": "扉と重なる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブラックスライム",
+          "sprite_id": "black_slime",
+          "count": 6
+        },
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 5,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.#########################",
+        "#.#.....#.....#...#....##..",
+        "######################.####",
+        "####.##.##.##.##.##.#######",
+        "#.#...#.#...#.#...#....#..#",
+        "#.####################.##.#",
+        "#.#####.#####.##.##########",
+        "#..#..#..#..#..#.#..#.....#",
+        "####.#####.########.##.####",
+        "################.########.#",
+        "..##.#.....#..#........#..#",
+        "####.########.########.##.#",
+        "################.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor05.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ホワイトソード【必須】\n18 階のドラゴンスレイヤーを出すために必要",
+        "acquisition_condition": "歩きながら 3 回「だけ」呪文を盾で受ける"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "グリーンスライム",
+          "sprite_id": "green_slime",
+          "count": 4
+        },
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "floor_id": 6,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.###################",
+        "#..#.##.##..#..#.##..#....#",
+        "#.##.##.#####.##.#####.####",
+        "#.########.########.#####.#",
+        "#.#......#....##..#.##.#..#",
+        "######################.##.#",
+        "#######.##.##.##.########.#",
+        "..#..#...#.....#..#..#.##.#",
+        "####.##.########.##.##.##.#",
+        "####.##.#####.##.##########",
+        "...#.##.#..#...#....#..#...",
+        "##########.################",
+        "#.###########.#####.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor06.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "キャンドル【推奨】\nゴーストが常に見えるようになる（10 階まで有効）",
+        "acquisition_condition": "上端から下へ移動する"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 3
+        },
+        {
+          "type": "ブラックナイト",
+          "sprite_id": "black_knight",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 7,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.#####.##.#####.#######",
+        "#....##..#.##.##..#.##.##..",
+        "####.##.###########.##.####",
+        "#.##.###########.##########",
+        "#..#.#.....#...#.......#..#",
+        "##########.##############.#",
+        "#.##.########.##.##.##.####",
+        "#..#....#...#..#..#.....#.#",
+        "####.###########.##.#####.#",
+        "#######.##############.####",
+        "..##..#....##..#.....#..#.#",
+        "##########.########.#####.#",
+        "#.###########.#############"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor07.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "シルバーマトック【重要】\n壁の前で立ち止まってボタンを押すことで壁を破壊可\n宝箱を取る前 1～3 回（ランダム）、取った後 2～4 回（ランダム）を超えて使うか、外壁に使うと壊れる",
+        "acquisition_condition": "カッパーマトックを壊すか、 カッパーマトックを持って死ぬか扉から出る"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 3
+        },
+        {
+          "type": "ブルーナイト",
+          "sprite_id": "blue_knight",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 8,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###################.#######",
+        "#.......#..##..#..#.##....#",
+        "##########.###########.####",
+        "#############.##.##########",
+        "..#..##..#..#..#....#.....#",
+        "##########.#####.########.#",
+        "#.##.##############.##.####",
+        "#.......#..#...#....#...#.#",
+        "#######.##.########.##.##.#",
+        "####.########.##.##.#######",
+        "#.#.....#..##..#..#.#.....#",
+        "#.####################.##.#",
+        "####.#####.##.#############"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor08.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブパワー【不要】\nHP が 48 増える",
+        "acquisition_condition": "スタート地点から X,Y 両方違う場所で剣を出しておく"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブラックスライム",
+          "sprite_id": "black_slime",
+          "count": 5
+        },
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "floor_id": 9,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "##########.##.##.##########",
+        "#.##.#..#..##.#..#..#......",
+        "#.##.#####.################",
+        "#######.###########.#####.#",
+        "...#.##..#....#...#.#..##..",
+        "####.#####.##.##.##.#######",
+        "#######.##############.####",
+        ".....#...#....#.....##....#",
+        "#############.#####.#####.#",
+        "####.#####.##.##.##.##.####",
+        "#.#...#..#.##..#....#..#..#",
+        "#.####################.####",
+        "#.#####.##.##############.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor09.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブエナジードレイン【不要】\nHP が 16 になる",
+        "acquisition_condition": "画像の□の地点 2 ヶ所へ行く"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [
+        {
+          "marker_color": "white",
+          "image_bounds_px": {
+            "x": 212,
+            "y": 20,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 12,
+            "y": 0
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid"
+        },
+        {
+          "marker_color": "white",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 20,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 0
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid"
+        }
+      ],
+      "enemy_roster": [
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 1
+        },
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 3
+        },
+        {
+          "type": "メイジゴースト",
+          "sprite_id": "mage_ghost",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 10,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###################.##.####",
+        "..##..#.....#.#..#..##.#..#",
+        "####.########.##.##.#######",
+        "#.#######################.#",
+        "#....##..#.#..#..#...#.##..",
+        "#######.##.#####.#####.####",
+        "####.#####.########.##.####",
+        "#.#...#.#...#....#...#..#.#",
+        "#.#####.##.##.##.#####.##.#",
+        "####.##.#####.###########.#",
+        "#.#...#..#..#.#..#..##.....",
+        "#.########.#####.##.#####.#",
+        "####.######################"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor10.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ガントレット【必須】\n26 階のハイパーガントレットを出すために必要",
+        "acquisition_condition": "呪文を盾で受ける"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 4
+        },
+        {
+          "type": "ブラックナイト",
+          "sprite_id": "black_knight",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 11,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#######.###################",
+        "#..#.##.#.....#..#.....#...",
+        "#.##.###########.##########",
+        "#######.##.##.#####.##.##.#",
+        "#.#..#...#.......#...#.....",
+        "#.#####.###################",
+        "#.#####.#####.########.##.#",
+        "#.#...#.#..#.........#.....",
+        "#######.##.########.#######",
+        "#.###########.###########.#",
+        "#..#..#....#...#.#.....#...",
+        "#.##.##.#####.##.#####.####",
+        "################.##.##.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor11.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "キャンドル【推奨】\nゴーストが常に見えるようになる（15 階まで有効）",
+        "acquisition_condition": "下端から上へ移動する"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "グリーンスライム",
+          "sprite_id": "green_slime",
+          "count": 3
+        },
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "floor_id": 12,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#######.##############.####",
+        "#....##.#..#.....#.....#..#",
+        "################.#####.####",
+        "#.##.#####.##.#####.#####.#",
+        "#..#..#..#.....#.#...#..#..",
+        "####.##.########.##########",
+        "#############.########.##.#",
+        "..##.......#.........#..#..",
+        "#######.###########.#######",
+        "#############.##.########.#",
+        "..#..#..#..#...#..#....##..",
+        "####.#####.##.########.####",
+        "#######.########.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor12.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "アーマー【必須】\n52 階のハイパーアーマーを出すために必要",
+        "acquisition_condition": "ドルイドを下端に出現させる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブラックスライム",
+          "sprite_id": "black_slime",
+          "count": 2
+        },
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 2
+        },
+        {
+          "type": "メイジゴースト",
+          "sprite_id": "mage_ghost",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 13,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "##########.###########.####",
+        "..#......#.#..##.##..#.##..",
+        "##########.##.##.#####.####",
+        "#.##.##.########.##.#####.#",
+        "#..#..........#...#.#...#..",
+        "###########################",
+        "####.##.###########.##.##.#",
+        "...#..#..#.##.#......#..#..",
+        "##########.##.#############",
+        "#######.##.#####.##.##.####",
+        "..#..##..#..#.##..#..#.##..",
+        "####.########.#############",
+        "#.###########.##.##.##.##.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor13.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "レッドラインシールド【必須】\n盾の当たり判定が初期状態より 5 ドット広くなる\n33 階のハイパーシールドを出すために必要",
+        "acquisition_condition": "扉と重なってから最後の敵を倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 5
+        },
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 14,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.##.#####.####",
+        "#.......##.#..##.#..##.#..#",
+        "##########.################",
+        "#.##.##############.#####.#",
+        "#.....#.#.....##.#.....#...",
+        "#######.########.##########",
+        "#.#####.##.##.#####.#####.#",
+        "#....##.....#..#.#......#..",
+        "####.#####.##.##.#####.####",
+        "#######.##.##############.#",
+        ".....##..#.##....#..#..#...",
+        "#######.##.##.##.##.##.####",
+        "####.####################.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor14.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ドラゴンポット【不要】\nドラゴンを一撃で（剣を出さなくても）倒すことができる\n倒すと無くなる",
+        "acquisition_condition": "TIME が 5000 になる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 4
+        },
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 1
+        },
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 15,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.######################",
+        "#.##.#..#.........#........",
+        "#.#####.#####.#############",
+        "####.#####.##.##.##.##.##.#",
+        "..##....##..#.##.....#.....",
+        "####.##.###################",
+        "#.##.#####.##.###########.#",
+        "#..#.#...#..#..#....#..#...",
+        "#.###########.#####.##.####",
+        "#.##.##.########.########.#",
+        "#.#...#.#...#.......#..##..",
+        "####.#################.####",
+        "#######.##.##.##.##.#####.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor15.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "グリーンネックレス【必須】\n27 階のレッドネックレスを出すために必要",
+        "acquisition_condition": "剣を出し切ってない状態でブルーナイトと重なる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 2
+        },
+        {
+          "type": "ブルーナイト",
+          "sprite_id": "blue_knight",
+          "count": 1
+        },
+        {
+          "type": "ブラックナイト",
+          "sprite_id": "black_knight",
+          "count": 2
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 16,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.########.####",
+        ".........#..#.##.##.##.#..#",
+        "#############.##.##.##.####",
+        "#.#######################.#",
+        "#.....#.#..##....##.#...#..",
+        "####.##.##.##.#####.#######",
+        "#.####################.##.#",
+        "#.......#..##........#..#..",
+        "#######.#####.#############",
+        "#.##.#####.#####.##.#######",
+        "#..#....#...#....#...#.#..#",
+        "#######.########.#####.##.#",
+        "####.##############.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor16.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "パーマネントキャンドル【重要】\nゴーストが常に見えるようになる",
+        "acquisition_condition": "右端と左端へ行く"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 5
+        },
+        {
+          "type": "ミラーナイト",
+          "sprite_id": "mirror_knight",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 17,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#########################.#",
+        "#....#......#.#...#....#..#",
+        "#.#####.##.##.#############",
+        "#.##############.##.#######",
+        "#.#..#.....#..#...#....#..#",
+        "####.#####.#####.#####.####",
+        "##########.##.#####.#####.#",
+        "#..#.#..##.#......#.....#..",
+        "#.##.##.##############.####",
+        "################.##.#######",
+        "#.......##.#......#....#...",
+        "#######.##.##.########.####",
+        "#.##.###########.########.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor17.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブアンロック【必須】\n18 階のドラゴンスレイヤーを取るために必要",
+        "acquisition_condition": "メイジゴーストを 5 回以上ワープさせる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 2
+        },
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 2
+        },
+        {
+          "type": "メイジゴースト",
+          "sprite_id": "mage_ghost",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 18,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.##.##.##.################",
+        "#.#..##.##.#..#.........#.#",
+        "#.###########.#####.#####.#",
+        "##########.#####.##.#######",
+        ".....#..##....##..#.#..#..#",
+        "##########.##.########.####",
+        "#.#####.##.#####.##.#####.#",
+        "#....##..#.#...#..#..#.##..",
+        "#######.###########.##.####",
+        "####.#####.##.########.####",
+        "#.##..#.....#.#...#.......#",
+        "#.########.##############.#",
+        "#############.##.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor18.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ドラゴンスレイヤー【必須】\nドラゴンへの背後からの攻撃力とローパーへの攻撃力が 1 に、他の敵（ドルアーガを除く）への攻撃力が 2 になる\nただし敵を倒したときの HP 回復量は減る\n45 階のエクスカリバーを取るために必要",
+        "acquisition_condition": "外周から離れて 513～768 フレーム（約 8.5～12.7 秒）経過\n（フレームカウンタが 3 回 0 になるまで）"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブラックスライム",
+          "sprite_id": "black_slime",
+          "count": 3
+        },
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 3
+        },
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 19,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "######################.##.#",
+        "..#..#.....#.........#.#..#",
+        "####.#####.###########.####",
+        "#.#####.#####.##.##.#######",
+        "#....#...#.#...#..........#",
+        "##########.################",
+        "#######.########.##.#######",
+        "...#...........#..#..#.##.#",
+        "#############.########.##.#",
+        "####.##.##.########.##.####",
+        "..#...#..#..#....##..#..#.#",
+        "#######.########.########.#",
+        "#.########.##.###########.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor19.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ブックオブライト【重要】\n20～23 階の迷路が見えるようになる",
+        "acquisition_condition": "扉を開けてから 128 フレーム（約 2.1 秒）経過"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 2
+        },
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 3
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 20,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.##.##.#######",
+        "#..........#..##.##.##.##.#",
+        "#.###########.#####.##.##.#",
+        "####.#####.##.#####.#######",
+        "#.#..##..#..#.#...#.##....#",
+        "#.##.##.##.########.##.####",
+        "################.########.#",
+        "#.#..#..#...#.#........#..#",
+        "#.#####.##.##.#####.#####.#",
+        "####.###########.##########",
+        "...#..#.#..#..#...#....##..",
+        "#######.##.##.########.####",
+        "####.#####.#####.##.#####.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor20.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブパワー【不要】\nHP が 48 増える",
+        "acquisition_condition": "敵を倒さずに扉を開ける"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 3
+        },
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 1
+        },
+        {
+          "type": "ブラックナイト",
+          "sprite_id": "black_knight",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "floor_id": 21,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.####################.#",
+        "..#..#.....#.....#...#....#",
+        "###########################",
+        "#######.##.##.##.##.##.####",
+        "#.#..#...#.#...#.#...#....#",
+        "#.##.####################.#",
+        "#.##.#####.#####.##.#######",
+        "#..#..#..#..#..#..#.#..#..#",
+        "#######.#####.########.##.#",
+        "###################.#######",
+        ".....##.#.....#..#........#",
+        "#######.########.########.#",
+        "###################.##.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor21.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "グリーンリング【必須】\nブルーウィルオーウィスプに触れても死ななくなる\n39 階のレッドリングを出すために必要",
+        "acquisition_condition": "レバー／ボタンを入力せずに 256～511 フレーム（約 4.2～8.4 秒）経過\n（フレームカウンタが 2 回 0 になるまで）"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザードゴースト",
+          "sprite_id": "wizard_ghost",
+          "count": 1
+        },
+        {
+          "type": "ミラーナイト",
+          "sprite_id": "mirror_knight",
+          "count": 2
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 22,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.###################",
+        "#..#.##.##..#..#.##..#..#.#",
+        "#.##.##.#####.##.########.#",
+        "#.########.################",
+        "#.#......#....##..#.#..##.#",
+        "###################.##.##.#",
+        "#######.##.##.##.##########",
+        "..#..#...#.....#..#.....#.#",
+        "####.##.########.##.#####.#",
+        "####.##.#####.##.##########",
+        "...#.##.#..#...#....#.....#",
+        "##########.###########.####",
+        "#.###########.#####.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor22.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブエナジードレイン【不要】\nHP が 16 になる",
+        "acquisition_condition": "レバーを右 7 回、左 1 回、右 7 回の順に入れる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "グリーンスライム",
+          "sprite_id": "green_slime",
+          "count": 5
+        },
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 2
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 23,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.#####.##.##.##.##.##.##.#",
+        "#.#...#.##.##.#..#..#..#..#",
+        "#.########.################",
+        "####.##############.#######",
+        "...#....#.....#..#......#.#",
+        "##########.#####.########.#",
+        "####.##.#####.##.#####.####",
+        "#..#.......##.#.....##....#",
+        "#.########.#####.##########",
+        "#.##.##.#####.#####.#####.#",
+        "#.#......#....##..#..#.##..",
+        "#############.##.##.##.####",
+        "####.###########.##########"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor23.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "バイブル【ほぼ必須】\n全階の迷路が見えるようになる",
+        "acquisition_condition": "ブルースライムを倒さずにウィザードを全て倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 4
+        },
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 24,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "#.......##..#.#...#.....#.#",
+        "#.########.##.##.##.#####.#",
+        "####.#####.##.#############",
+        "#.#..##..#.#...#.......#..#",
+        "#.##.#################.##.#",
+        "################.##########",
+        "..##..........#........#..#",
+        "#######.##.##.###########.#",
+        "####.###########.##.##.####",
+        "..##....#..##..#..#.....#.#",
+        "##########.##############.#",
+        "####.##.########.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor24.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "バランス【必須】\n26 階のハイパーガントレットの呪いを解く",
+        "acquisition_condition": "スタート地点で剣を振る"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 4
+        },
+        {
+          "type": "メイジゴースト",
+          "sprite_id": "mage_ghost",
+          "count": 2
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 25,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#########################.#",
+        "#.....#..........##.....#.#",
+        "#############.###########.#",
+        "#.#####.###########.##.####",
+        "#....##....#.........#..#..",
+        "####.#####.##.#####.#######",
+        "####.########.##.##.#####.#",
+        "#..........#..#..##.##.##..",
+        "#.##.########.##.##.##.####",
+        "##########.##.##.##########",
+        "..#..#..#...#.#..#..##.#..#",
+        "####.##.###########.##.##.#",
+        "##########.################"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor25.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "無し",
+        "acquisition_condition": null
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 4
+        },
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 1
+        },
+        {
+          "type": "グリーンローパー",
+          "sprite_id": "green_roper",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 26,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.##.################",
+        "..#..##.##.##.......##..#.#",
+        "####.#####.##.########.##.#",
+        "#.##.#####.#####.#####.####",
+        "#..#.#...#.##.#..##..#.#..#",
+        "##########.##.##.########.#",
+        "#######.###################",
+        "#..#.#........##..........#",
+        "#.##.#####.########.##.##.#",
+        "#######.########.##########",
+        "..#..#...#....##....#..##..",
+        "####.########.########.####",
+        "#.#####.##.#####.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor26.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ハイパーガントレット【必須】\n剣を抜き差しする速度が 2 倍になる",
+        "acquisition_condition": "鍵を取り、ドルイドの残りを 1～3 体にする"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 4
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 1
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 27,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.###########.#",
+        "#....#..##..#.#.....#..##.#",
+        "#######.##.###########.##.#",
+        "####.##############.#######",
+        "#.##....#.....#..##....#...",
+        "#.##############.##########",
+        "#######.#####.########.####",
+        "#.#..##....##....#..##....#",
+        "#.##.#####.########.#####.#",
+        "#######.########.#####.####",
+        "..#..#.....#..##....#.....#",
+        "#############.#############",
+        "#.##.#####.########.#####.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor27.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "レッドネックレス【必須】\nファイヤーエレメントに触れても死ななくなる\n36 階のバランスと 46 階のブルーネックレスを出すために必要",
+        "acquisition_condition": "いずれかのブルーウィルオーウィスプと重なる\n（時間経過で出るブルーウィルオーウィスプは除外）"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルーナイト",
+          "sprite_id": "blue_knight",
+          "count": 3
+        },
+        {
+          "type": "ミラーナイト",
+          "sprite_id": "mirror_knight",
+          "count": 2
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 28,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "#.##....#.....##..#.#..##.#",
+        "#.##############.##.#####.#",
+        "#######.##.##.##.#####.####",
+        "..#......#.....#.#..#.....#",
+        "####.##.###########.#######",
+        "#############.########.####",
+        ".....#...#..#..#....#...#.#",
+        "#######.##.#####.#####.##.#",
+        "#.##.##.#################.#",
+        "#..#....#..#..##.#..#...#..",
+        "#######.#####.##.##.#####.#",
+        "#.##.#####.################"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor28.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ブックオブゲートディテクト【ほぼ必須】\n29 階以降の扉が見えるようになる\nバイブルの効果も兼ねる",
+        "acquisition_condition": "剣を出して扉と重なって止まる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ダークグリーンスライム",
+          "sprite_id": "darkgreen_slime",
+          "count": 3
+        },
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 1
+        },
+        {
+          "type": "グリーンローパー",
+          "sprite_id": "green_roper",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 29,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.#######################.#",
+        "#.##..#.......##..#..#..#.#",
+        "####.#####.##############.#",
+        "################.##.#####.#",
+        "..##....#.........#....#..#",
+        "#######.##.#####.########.#",
+        "#.########.##.##.##.##.##.#",
+        "........#..#..##.##..#..#.#",
+        "##########.##.##.########.#",
+        "#######.##.##.#####.##.####",
+        "#.#...#..#.#..#..##..#..#..",
+        "#.##.###########.#####.####",
+        "#######.###########.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor29.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ゴールドマトック【ほぼ必須】\n壁の前で立ち止まってボタンを押すことで壁を破壊可\n外壁に使うと壊れる\n52 階のハイパーアーマーを確実に出すために必要",
+        "acquisition_condition": "レバーを上右下左の順に 3 回入れる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブラックスライム",
+          "sprite_id": "black_slime",
+          "count": 6
+        },
+        {
+          "type": "ウィザードゴースト",
+          "sprite_id": "wizard_ghost",
+          "count": 2
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 30,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.#################.####",
+        "#.##.#..#.........#....##.#",
+        "#.#####.#####.########.##.#",
+        "####.#####.##.##.##.#######",
+        "..##....##..#.##.....#..#.#",
+        "####.##.#################.#",
+        "#.##.#####.##.#############",
+        "#..#.#...#..#..#....#...#.#",
+        "#.###########.#####.#####.#",
+        "#.##.##.########.#####.####",
+        "#.#...#.#...#.......#...#.#",
+        "####.####################.#",
+        "#######.##.##.##.##.##.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor30.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブアンロック【推奨】\n31 階のパールを取るために必要",
+        "acquisition_condition": "画像の□の地点と、そこから X,Y 両方違う場所に行き、それを 3 回繰り返す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [
+        {
+          "marker_color": "white",
+          "image_bounds_px": {
+            "x": 76,
+            "y": 44,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 4,
+            "y": 2
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid"
+        },
+        {
+          "marker_color": "white",
+          "image_bounds_px": {
+            "x": 332,
+            "y": 44,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 20,
+            "y": 2
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid"
+        }
+      ],
+      "enemy_roster": [
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 2
+        },
+        {
+          "type": "グリーンローパー",
+          "sprite_id": "green_roper",
+          "count": 2
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 2
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 31,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#########################.#",
+        "...#..#.......##.....#..#.#",
+        "#.#####.##.#####.#####.##.#",
+        "#.##.##############.#####.#",
+        "#.#...#....#..##.#..#..#..#",
+        "##########.##.##.##.#######",
+        "#.##.#################.####",
+        "#.##..#..#....#..##..#..#.#",
+        "#######.#####.###########.#",
+        "####.#####.#####.##.##.####",
+        "..##..#.......#.........#.#",
+        "#######.##.##.###########.#",
+        "################.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor31.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "パール【推奨】\n縦横約 3 ブロック内のドラゴンを足止めする\n正確にはギルから左 72～右 71 ドット、上 71～下 72 ドットの範囲（72 ドット＝3 ブロック）\nさらにドラゴンへの左右からの攻撃力が 1 になる",
+        "acquisition_condition": "1P START ボタンを押す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 3
+        },
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 4
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 32,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.#############",
+        ".........#..#.##.##.#...#.#",
+        "#############.##.##.#####.#",
+        "#.####################.####",
+        "#.....#.#..##....##.##....#",
+        "####.##.##.##.#####.##.####",
+        "#.####################.##.#",
+        "#.......#..##........#.#...",
+        "#######.#####.#############",
+        "#.##.#####.#####.##.#######",
+        "#..#....#...#....#...#.#..#",
+        "#######.########.#####.##.#",
+        "####.##############.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor32.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "バランス【必須】\n33 階のハイパーシールドの呪いを解く",
+        "acquisition_condition": "剣をしまい切らずに 2 回続けて振る"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ダークグリーンライム",
+          "sprite_id": "darkgreen_slime",
+          "count": 4
+        },
+        {
+          "type": "ブラックナイト",
+          "sprite_id": "black_knight",
+          "count": 2
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 33,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "##########.################",
+        "#....#...#.##.....#.....#..",
+        "#.#####.##############.####",
+        "#.##.########.##.##.##.####",
+        "#.#........#...#..#..#.#..#",
+        "######################.##.#",
+        "#######.###########.#######",
+        "#.....#....#..##.##.......#",
+        "#.#####.#####.##.##########",
+        "##########.##.#####.##.####",
+        "..#..#...#..#.#......#....#",
+        "####.#####.##.##.#####.####",
+        "#.#######################.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor33.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ハイパーシールド（ブルーラインシールド）【必須】\n盾の当たり判定が初期状態より 9 ドット広くなる\nドルアーガを倒すために必要",
+        "acquisition_condition": "シルバードラゴンと重なる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 2
+        },
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 1
+        },
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 1
+        },
+        {
+          "type": "ウィザードゴースト",
+          "sprite_id": "wizard_ghost",
+          "count": 1
+        },
+        {
+          "type": "シルバードラゴン",
+          "sprite_id": "silver_dragon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 34,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.#########################",
+        "#.##..#..........#........#",
+        "#######.##############.####",
+        "#######.########.########.#",
+        "#.#...#.#..##.#.....#.....#",
+        "#.########.##.#####.#####.#",
+        "####.########.##.#####.####",
+        "..##....#..#..#...#..#..#..",
+        "####.#####.##.#############",
+        "#.#################.##.##.#",
+        "#....##....#......#..#.##..",
+        "####.#####.#####.##########",
+        "######################.##.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor34.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ブックオブキーディテクト【ほぼ必須】\n35 階以降の鍵が見えるようになる\nブックオブゲートディテクトの効果も兼ねる",
+        "acquisition_condition": "先に出現したミラーナイトを倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 1
+        },
+        {
+          "type": "ミラーナイト",
+          "sprite_id": "mirror_knight",
+          "count": 2
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 35,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "######################.####",
+        ".....##.....#....##..#.#...",
+        "#######.########.##########",
+        "#.###########.#############",
+        "#....##....#...#.#...#.#..#",
+        "##########.#####.##.##.##.#",
+        "#.##.##.##.########.#######",
+        "#..#.....#.....#..#..#....#",
+        "################.##########",
+        "#.#####.##.##.#####.##.##.#",
+        "#....##..#.......#...#..#..",
+        "####.##.##.################",
+        "#.##############.##########"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor35.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブエナジードレイン【不要】\nHP が 16 になる",
+        "acquisition_condition": "グリーンハンドローパー 2 匹それぞれと重なる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ダークグリーンスライム",
+          "sprite_id": "darkgreen_slime",
+          "count": 2
+        },
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 2
+        },
+        {
+          "type": "グリーンローパー",
+          "sprite_id": "green_roper",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 36,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "...#..#.......##.....#....#",
+        "#.#####.##.#####.#####.####",
+        "#.##.##############.#######",
+        "#.#...#....#..##.#..#..#..#",
+        "##########.##.##.##.#####.#",
+        "#.##.#################.####",
+        "#.##..#..#....#..##..#..#.#",
+        "#######.#####.###########.#",
+        "####.#####.#####.##.##.####",
+        "..##..#.......#.........#.#",
+        "#######.##.##.###########.#",
+        "################.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor36.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "バランス【必須】\n37 階のハイパーヘルメットの呪いを解く",
+        "acquisition_condition": "ファイヤーエレメントと重なる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 4
+        },
+        {
+          "type": "リザードマン",
+          "sprite_id": "lizardman",
+          "count": 1
+        },
+        {
+          "type": "シルバードラゴン",
+          "sprite_id": "silver_dragon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 37,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.##.##############.##.####",
+        "#.##.##....##.....#.#..##..",
+        "#############.#############",
+        "#.########.################",
+        "#..#..#..#..#.#..#..##..#.#",
+        "#.#####.##.##.##.##.#####.#",
+        "####.#####.###########.####",
+        "#..#....#...#....#.....##.#",
+        "######################.##.#",
+        "#.#####.#####.##.##.#######",
+        "#.....#....##..#.....#....#",
+        "##########.##############.#",
+        "####.##.#####.##.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor37.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ハイパーヘルメット【必須】\nギルのフロア開始時 HP が 96（初期の 2 倍）になる\nドルアーガを倒すために必要",
+        "acquisition_condition": "ドルイドゴースト 2 体を倒してから、いずれかのレッドハンドローパーと重なる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 2
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 2
+        },
+        {
+          "type": "レッドローパー",
+          "sprite_id": "red_roper",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "floor_id": 38,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.#############",
+        "#.....#.#..#..##..#.......#",
+        "#######.##.##.#####.##.####",
+        "################.##########",
+        ".....#..#..#...#..#....#..#",
+        "##########.###########.##.#",
+        "####.########.##.##########",
+        "#..#..#....#...#..#..#....#",
+        "#.#####.##.########.#####.#",
+        "####.##.########.#####.####",
+        "..#...#.#..#..##..#.......#",
+        "####.#####.##.#####.##.##.#",
+        "###########################"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor38.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "グリーンクリスタルロッド【必須】\n48 階のレッドクリスタルロッドを出すために必要",
+        "acquisition_condition": "ギルの向きと盾の向きが違う状態で呪文を受ける"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 3
+        },
+        {
+          "type": "シルバードラゴン",
+          "sprite_id": "silver_dragon",
+          "count": 1
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 39,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "..#.....#..##..........##..",
+        "##########.################",
+        "#.##.##.##.#####.#####.####",
+        "#..#..#.##.#...#..#.##..#.#",
+        "#############.#####.#####.#",
+        "#######.###########.##.##.#",
+        "..##..#....#..#..##..#..#..",
+        "####.##.#####.##.##########",
+        "#.#####.##.###########.####",
+        "#....#..##..#.#..##.##..#.#",
+        "#############.##.##.#####.#",
+        "####.#####.##.########.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor39.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "レッドリング【ほぼ必須】\nレッドウィルオーウィスプに触れても死ななくなる\nただしブルーウィルオーウィスプに触れると死ぬ",
+        "acquisition_condition": "レバーを上 2 回、下 5 回の順に入れる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 4
+        },
+        {
+          "type": "メイジゴースト",
+          "sprite_id": "mage",
+          "count": 2
+        },
+        {
+          "type": "レッドナイト",
+          "sprite_id": "red_knight",
+          "count": 2
+        },
+        {
+          "type": "レッドウィルオーウィスプ",
+          "sprite_id": "red_willo_wisp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 40,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.#####.#############",
+        "#..#.##.#...#.#.....#.....#",
+        "##########.################",
+        "#######.########.##.##.##.#",
+        "..#..#..#..#..##..#.....#..",
+        "####.######################",
+        "#.##.#####.########.##.##.#",
+        "#....#...#....#...#.....#..",
+        "#######.#####.##.##########",
+        "####.#####.##.#####.##.##.#",
+        "..#.....#...#.#..#...#.##..",
+        "####.##.########.##########",
+        "#.########.###########.##.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor40.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブデス【不要】\n次のフロア開始後、TIME の減る速度が非常に速くなる",
+        "acquisition_condition": "TIME が 10000 未満のとき、いずれかのグリーンハンドローパーと重なる"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 2
+        },
+        {
+          "type": "リザードマン",
+          "sprite_id": "lizardman",
+          "count": 3
+        },
+        {
+          "type": "グリーンローパー",
+          "sprite_id": "green_roper",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 41,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "..#...#.....#.....#.##.##..",
+        "####.##.###########.##.####",
+        "#.#####.#####.##.########.#",
+        "#....#..#..#......#.#...#..",
+        "####.##.##.##.#####.#######",
+        "################.#####.##.#",
+        "..##.#.....#..#..#...#..#..",
+        "####.#####.#####.##########",
+        "#######.#####.###########.#",
+        "..#............#....#..##.#",
+        "###################.##.##.#",
+        "#.#####.##.################"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor41.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブキュアー【不要】\nポーションオブデスの効果を消す",
+        "acquisition_condition": "クオックスを倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 4
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        },
+        {
+          "type": "レッドウィルオーウィスプ",
+          "sprite_id": "red_willo_wisp",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 42,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.###########.#######",
+        "..##.##.##.......##.#..#..#",
+        "#######.##.###########.####",
+        "#.#####.#####.###########.#",
+        "#.....#.##.#..##....##.##..",
+        "#######.##.##.#####.##.####",
+        "#.##.####################.#",
+        "#..........##..........##..",
+        "#######.########.##.##.####",
+        "#.##.########.###########.#",
+        "#.....#....##....#..##..#..",
+        "##########.########.##.####",
+        "####.##.#####.##.##########"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor42.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "サファイアメイス【不要】\n効果無し（57 階のルビーメイスには影響無し）",
+        "acquisition_condition": "鍵を取る前後でレッドウィルオーウィスプと重なる\n（時間経過で出るレッドウィルオーウィスプは除外）"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザードゴースト",
+          "sprite_id": "wizard_ghost",
+          "count": 2
+        },
+        {
+          "type": "シルバードラゴン",
+          "sprite_id": "silver_dragon",
+          "count": 1
+        },
+        {
+          "type": "レッドウィルオーウィスプ",
+          "sprite_id": "red_willo_wisp",
+          "count": 3
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 43,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.######################",
+        "#.##.##..#..........#......",
+        "#.########.################",
+        "##########.########.#####.#",
+        "#..#.#...#.#..##.#.....#...",
+        "#.##.########.##.#####.####",
+        "#######.########.##.#####.#",
+        "#.#..##....#..#..#...#..#..",
+        "#.#####.#####.##.##########",
+        "####.#################.##.#",
+        "#.#.....##....#......#..#.#",
+        "#.#####.#####.#####.#######",
+        "#.#######################.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor43.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブエナジードレイン【不要】\nHP が 16 になる",
+        "acquisition_condition": "スライムをグリーン、ブラック、レッド、ブルー、ダークグリーン、 ダークイエローの順に倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "グリーンスライム",
+          "sprite_id": "green_slime",
+          "count": 1
+        },
+        {
+          "type": "ブラックスライム",
+          "sprite_id": "black_slime",
+          "count": 1
+        },
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 1
+        },
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 1
+        },
+        {
+          "type": "ダークグリーンスライム",
+          "sprite_id": "darkgreen_slime",
+          "count": 1
+        },
+        {
+          "type": "ダークイエロースライム",
+          "sprite_id": "darkyellow_slime",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 44,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "#.....#..#.....#..#..#.#..#",
+        "#.#####.##.#####.#####.####",
+        "#######.########.##.#####.#",
+        "..#..##.#.....##.#.....#...",
+        "####.########.#####.#######",
+        "#.#####.##.#####.##########",
+        "#....#...#....#...#....#..#",
+        "####.########.########.##.#",
+        "#######.########.##########",
+        "#.#..##....#..##....#.....#",
+        "#.#######################.#",
+        "####.#####.##.#####.##.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor44.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "バランス【必須】\n45 階のエクスカリバーの呪いを解く",
+        "acquisition_condition": "ドルイド、メイジ、ソーサラー、ウィザードの順に倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 1
+        },
+        {
+          "type": "メイジ",
+          "sprite_id": "mage",
+          "count": 1
+        },
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 1
+        },
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 1
+        },
+        {
+          "type": "レッドナイト",
+          "sprite_id": "red_knight",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 45,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#######.###################",
+        "#.##.##.##..#..#..#..#..#..",
+        "#.##.########.########.####",
+        "##########.##.#####.#####.#",
+        ".....##..#..#.##..#..#.....",
+        "#######.########.##.#######",
+        "#.##.########.########.####",
+        "...#..#.##..#..#..........#",
+        "#######.#####.###########.#",
+        "#.##.##.#####.##.##.#######",
+        "#..#.##..#.##.#...........#",
+        "#.########.#####.##########",
+        "####.#####.###########.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor45.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "エクスカリバー【必須】\nゴーストへの攻撃力が 3 になる\n他はドラゴンスレイヤーと同じ\nドルアーガを倒すために必要（例外あり）",
+        "acquisition_condition": "ナイトをリザードマン、ハイパー、ミラー、ブラック、ブルーの順に倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドナイト",
+          "sprite_id": "red_knight",
+          "count": 1
+        },
+        {
+          "type": "リザードマン",
+          "sprite_id": "lizardman",
+          "count": 1
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 1
+        },
+        {
+          "type": "ミラーナイト",
+          "sprite_id": "mirror_knight",
+          "count": 1
+        },
+        {
+          "type": "ブラックナイト",
+          "sprite_id": "black_knight",
+          "count": 1
+        },
+        {
+          "type": "ブルーナイト",
+          "sprite_id": "blue_knight",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 46,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#######.###########.#######",
+        "#.##..#.#..#......#.#..#..#",
+        "#.########.################",
+        "####.########.##.#####.##.#",
+        "#.##....#..#...#..#.##..#..",
+        "#.##.#####.########.#######",
+        "#######.########.##########",
+        "...#....#..#..#...#.#..##.#",
+        "#######.##.#####.##.##.##.#",
+        "#.##.##.##.##.#############",
+        "#.....#.#..#......#..#.#..#",
+        "##########.#####.##.##.##.#",
+        "#.###########.#############"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor46.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ブルーネックレス【ほぼ不要】\nドラゴンのブレスに触れても死ななくなる",
+        "acquisition_condition": "外周に行き、四隅に行き、最初に外周に行ったところへ行く"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ダークイエロースライム",
+          "sprite_id": "darkyellow_slime",
+          "count": 2
+        },
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 2
+        },
+        {
+          "type": "グリーンローパー",
+          "sprite_id": "green_roper",
+          "count": 2
+        },
+        {
+          "type": "ブラックドラゴン",
+          "sprite_id": "black_dragon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 47,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.#####.###################",
+        "#.#...#.#..#.........#..#..",
+        "#######.###################",
+        "####.#####.##.##.########.#",
+        "#.##..#..#..#..#.#..#..##..",
+        "#.########.###########.####",
+        "#.########.#####.##.#####.#",
+        "#..#....##.#...#..#....##..",
+        "#.##.########.##.##########",
+        "####.###########.##.##.##.#",
+        "#.....#.......#..##..#..#..",
+        "####.##.##.################",
+        "###################.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor47.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブアンロック【不要】\n49 階のポーションオブエナジードレインを取るために必要",
+        "acquisition_condition": "いずれかのレッドハンドローパーを倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドローパー",
+          "sprite_id": "red_roper",
+          "count": 3
+        },
+        {
+          "type": "レッドウィルオーウィスプ",
+          "sprite_id": "red_willo_wisp",
+          "count": 2
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "floor_id": 48,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.#############",
+        "#....#......#.#..##....#..#",
+        "#.###########.##.##.#######",
+        "####.##.##.########.##.##.#",
+        "#.....#..........##.#..##..",
+        "######################.####",
+        "#.#####.##.########.##.####",
+        "......#..#..#.##.##..#.#..#",
+        "#############.##.########.#",
+        "##########.##.#############",
+        "#..#.#..##..#..#.#...#....#",
+        "#.##.##.########.#####.##.#",
+        "################.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor48.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "レッドクリスタルロッド【必須】\n58 階のブルークリスタルロッドを出すために必要",
+        "acquisition_condition": "四隅に行く"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ダークグリーンスライム",
+          "sprite_id": "darkgreen_slime",
+          "count": 5
+        },
+        {
+          "type": "ドルイドゴースト",
+          "sprite_id": "druid_ghost",
+          "count": 2
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 49,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#########################.#",
+        "#.....#..........##..#.##.#",
+        "#############.########.####",
+        "#.#####.###########.#######",
+        "#....##....#.........#..#.#",
+        "####.#####.##.#####.##.##.#",
+        "####.########.##.##.#######",
+        "#..........#..#..##.##.#..#",
+        "#.##.########.##.##.##.####",
+        "##########.##.##.########.#",
+        "..#..#..#...#.#..#..##.#...",
+        "####.##.###########.##.####",
+        "##########.###########.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor49.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブエナジードレイン【不要】\nHP が 16 になる",
+        "acquisition_condition": "扉と重なってから、ウィザードのうち特定の 1 体を倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 3
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 2
+        },
+        {
+          "type": "リザードマン",
+          "sprite_id": "lizardman",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 50,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "..#..##....#...#........#.#",
+        "####.#####.##.##.#####.##.#",
+        "#.#####.##.########.##.####",
+        "#.............#.....##.#..#",
+        "####.##############.##.##.#",
+        "###################.#######",
+        "..##.#..##.#..#..#..#..#..#",
+        "####.##.##.##.##.#####.##.#",
+        "##########.##.########.####",
+        "#.#..#..#..#...#.....#.#..#",
+        "#.#####.##.##.########.##.#",
+        "################.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor50.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブパワー【不要】\nHP が 48 増える",
+        "acquisition_condition": "上端、下端、右端、左端へ行く\nただし四隅は右端／左端とは見なされない"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ブルースライム",
+          "sprite_id": "blue_slime",
+          "count": 3
+        },
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 2
+        },
+        {
+          "type": "ブルーローパー",
+          "sprite_id": "blue_roper",
+          "count": 2
+        },
+        {
+          "type": "ブラックドラゴン",
+          "sprite_id": "black_dragon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 51,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.##.##############.#",
+        "..#..##.##.##.......##..#.#",
+        "####.#####.##.########.####",
+        "#.##.#####.#####.#####.####",
+        "#..#.#...#.##.#..##..#.#..#",
+        "##########.##.##.########.#",
+        "#######.###################",
+        "#..#.#........##..........#",
+        "#.##.#####.########.##.##.#",
+        "#######.########.##########",
+        "..#..#...#....##....#..##..",
+        "####.########.########.####",
+        "#.#####.##.#####.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor51.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "バランス【必須】\n52 階のハイパーアーマーの呪いを解く",
+        "acquisition_condition": "レバーを 512 フレーム（約 8.4 秒）入れ続ける"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "レッドスライム",
+          "sprite_id": "red_slime",
+          "count": 2
+        },
+        {
+          "type": "ソーサラー",
+          "sprite_id": "socerer",
+          "count": 2
+        },
+        {
+          "type": "グリーンローパー",
+          "sprite_id": "green_roper",
+          "count": 1
+        },
+        {
+          "type": "レッドローパー",
+          "sprite_id": "red_roper",
+          "count": 1
+        },
+        {
+          "type": "ブルーローパー",
+          "sprite_id": "blue_roper",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 52,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "##########.################",
+        "#..#.#..#..##..#.......##.#",
+        "####.##.##.#####.##.#####.#",
+        "#############.#############",
+        "..#..#..#...#..#....#..##.#",
+        "#######.###########.##.##.#",
+        "#.########.##.#############",
+        "#..#....#...#..#..#....##.#",
+        "####.##.########.#####.##.#",
+        "####.########.#####.#######",
+        "#..#.#..#..##..#.......#..#",
+        "#.#####.##.#####.##.##.####",
+        "#########################.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor52.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ハイパーアーマー【必須】\nHP が 1 でなければ呪文を盾以外で受けることができる（HP は 1 になる）\nドルアーガを倒すために必要",
+        "acquisition_condition": "壁を 4 回壊す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ダークグリーンスライム",
+          "sprite_id": "darkgreen_slime",
+          "count": 2
+        },
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 3
+        },
+        {
+          "type": "メイジゴースト",
+          "sprite_id": "mage_ghost",
+          "count": 1
+        },
+        {
+          "type": "シルバードラゴン",
+          "sprite_id": "silver_dragon",
+          "count": 1
+        },
+        {
+          "type": "ブラックドラゴン",
+          "sprite_id": "black_dragon",
+          "count": null,
+          "count_note": "The source shows a multiplication sign but no number; count is unknown, not zero."
+        }
+      ]
+    },
+    {
+      "floor_id": 53,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "##########.##############.#",
+        "..#..##..#.#.....#..##..#.#",
+        "####.##.###########.##.####",
+        "#.##############.##########",
+        "#....#.....#..##....#.....#",
+        "#############.#############",
+        "#.##.#####.########.#####.#",
+        "#..#....##....#..##....##..",
+        "#######.########.#####.####",
+        "####.########.#####.#######",
+        "#.#.....#..##....#.....#..#",
+        "#.########.##############.#",
+        "#######.########.#####.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor53.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ポーションオブアンロック【推奨】\n54 階のブルーリングもしくは 56 階のエンプティボックスを取るために必要",
+        "acquisition_condition": "画像の□の地点で下を向く\nただしジェットブーツを持っている場合は、 その上の壁を壊して上から歩く必要あり"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [
+        {
+          "marker_color": "white",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 188,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 11
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid"
+        }
+      ],
+      "enemy_roster": [
+        {
+          "type": "レッドナイト",
+          "sprite_id": "red_knight",
+          "count": 2
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 2
+        },
+        {
+          "type": "ミラーナイト",
+          "sprite_id": "mirror_knight",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 54,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###################.##.####",
+        "..#...#.##.##.##..#.##.#..#",
+        "#######.##.##.###########.#",
+        "#.##.########.########.####",
+        "#.....#.#...#..#.#..#..#..#",
+        "#.#####.#####.##.##.#######",
+        "####.#####.#####.##.#####.#",
+        "..#..#...#..#..#....#...#..",
+        "####.#################.####",
+        "#############.#####.#####.#",
+        "...#....#..##.##.#.....#...",
+        "#######.##.##.##.##.##.####",
+        "################.########.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor54.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ブルーリング【重要】\nいずれのウィルオーウィスプに触れても死ななくなる",
+        "acquisition_condition": "画像の□の地点で下を向く"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [
+        {
+          "marker_color": "white",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 44,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 2
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid"
+        }
+      ],
+      "enemy_roster": [
+        {
+          "type": "ダークイエロースライム",
+          "sprite_id": "darkyellow_slime",
+          "count": 2
+        },
+        {
+          "type": "ブルーローパー",
+          "sprite_id": "blue_roper",
+          "count": 3
+        },
+        {
+          "type": "レッドウィルオーウィスプ",
+          "sprite_id": "red_willo_wisp",
+          "count": 3
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 55,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#########################.#",
+        "#.##....#.....##..#.#..##.#",
+        "#.##############.##.#######",
+        "#######.##.##.##.#####.####",
+        "..#......#.....#.#..#.....#",
+        "####.##.###########.#######",
+        "#############.########.####",
+        ".....#...#..#..#....#...#.#",
+        "#######.##.#####.#####.##.#",
+        "#.##.##.#################.#",
+        "#..#....#..#..##.#..#...#..",
+        "#######.#####.##.##.#####.#",
+        "#.##.#####.################"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor55.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "無し",
+        "acquisition_condition": null
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 5
+        },
+        {
+          "type": "リザードマン",
+          "sprite_id": "lizardman",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 56,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#############.##.##.##.####",
+        "#..........#..##.##.##.#..#",
+        "#.###########.#####.#####.#",
+        "####.#####.##.#####.#######",
+        "#.#..##..#..#.#...#.##....#",
+        "#.##.##.##.########.##.####",
+        "################.########.#",
+        "#.#..#..#...#.#........#..#",
+        "#.#####.##.##.#####.#####.#",
+        "####.###########.########.#",
+        "...#..#.#..#..#...#....#..#",
+        "#######.##.##.########.##.#",
+        "####.#####.#####.##.#######"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor56.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "エンプティボックス【不要】\n効果無し",
+        "acquisition_condition": "呪文を盾以外で受ける"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 1
+        },
+        {
+          "type": "ブルーローパー",
+          "sprite_id": "blue_roper",
+          "count": 6
+        },
+        {
+          "type": "レッドウィルオーウィスプ",
+          "sprite_id": "red_willo_wisp",
+          "count": 3
+        },
+        {
+          "type": "ブルーウィルオーウィスプ",
+          "sprite_id": "blue_willo_wisp",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "floor_id": 57,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "#.#######################.#",
+        "#.##..#.......##..#..#..#.#",
+        "####.#####.##############.#",
+        "################.##.#####.#",
+        "..##....#.........#..#.##.#",
+        "#######.##.#####.#####.##.#",
+        "#.########.##.##.##.##.##.#",
+        "........#..#..##.##..#..#.#",
+        "##########.##.##.##########",
+        "#######.##.##.#####.#######",
+        "#.#...#..#.#..#..##.......#",
+        "#.##.###########.##.#####.#",
+        "#######.##############.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor57.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ルビーメイス【必須】\n59 階のスーパークオックスを倒すために必要",
+        "acquisition_condition": "サキュバス（扉と重なると石が変化）とリザードマンを倒す"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "サキュバス",
+          "sprite_id": "ishtar",
+          "count": 1
+        },
+        {
+          "type": "ドルイド",
+          "sprite_id": "druid",
+          "count": 2
+        },
+        {
+          "type": "ブルーナイト",
+          "sprite_id": "blue_knight",
+          "count": 1
+        },
+        {
+          "type": "ブラックナイト",
+          "sprite_id": "black_knight",
+          "count": 1
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 1
+        },
+        {
+          "type": "リザードマン",
+          "sprite_id": "lizardman",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 58,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.#################.####",
+        "..##.#.....#..#.....#..#..#",
+        "#############.########.##.#",
+        "#.##.##.##.#####.##.#######",
+        "#.....#.......#...#.......#",
+        "####.#################.####",
+        "####.#####.########.#####.#",
+        "...#.#..#.........#.......#",
+        "####.##.########.########.#",
+        "#.########.###########.####",
+        "#.......#...#.#.....#...#..",
+        "####.#####.##.#####.#######",
+        "#############.##.##.#####.#"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor58.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "ブルークリスタルロッド【必須】\nドルアーガを倒すために必要",
+        "acquisition_condition": "画像の□の地点へ下、上、中央の順に行く"
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [
+        {
+          "marker_color": "red",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 44,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 2
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid",
+          "sequence_step": 2
+        },
+        {
+          "marker_color": "blue",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 116,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 6
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid",
+          "sequence_step": 3
+        },
+        {
+          "marker_color": "green",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 188,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 11
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid",
+          "sequence_step": 1
+        }
+      ],
+      "enemy_roster": [
+        {
+          "type": "リザードマン",
+          "sprite_id": "lizardman",
+          "count": 3
+        },
+        {
+          "type": "レッドナイト",
+          "sprite_id": "red_knight",
+          "count": 1
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "floor_id": 59,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "####.##.##.##############.#",
+        "#..#.##.#..#..##.#..#..##.#",
+        "#.##.###########.##.##.##.#",
+        "#############.##.##.#####.#",
+        "#.......#...#.#..##..#.##.#",
+        "####.##.##.##.########.####",
+        "#.#########################",
+        "#..#....#.....#..#.....##.#",
+        "#######.#####.###########.#",
+        "#######.##.##.#####.##.####",
+        "..#..##..#....#...#.....#.#",
+        "################.########.#",
+        "####.#################.####"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor59.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "無し",
+        "acquisition_condition": null
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [],
+      "enemy_roster": [
+        {
+          "type": "ウィザード",
+          "sprite_id": "wizard",
+          "count": 2,
+          "phase": "normal"
+        },
+        {
+          "type": "ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 2,
+          "phase": "normal"
+        },
+        {
+          "type": "高速ハイパーナイト",
+          "sprite_id": "highpower_knight",
+          "count": 1,
+          "phase": "mid_floor_spawn"
+        },
+        {
+          "type": "ウィザード(4分身)",
+          "sprite_id": "wizard",
+          "count": 1,
+          "phase": "mid_floor_spawn"
+        },
+        {
+          "type": "クオックス",
+          "sprite_id": "quox",
+          "count": 1,
+          "phase": "mid_floor_spawn"
+        },
+        {
+          "type": "ドルアーガ",
+          "sprite_id": "druaga",
+          "count": 1,
+          "phase": "mid_floor_spawn"
+        }
+      ]
+    },
+    {
+      "floor_id": 60,
+      "width": 27,
+      "height": 13,
+      "cells": [
+        "###########################",
+        "..........................#",
+        "###########################",
+        "###########################",
+        "..........................#",
+        "###########################",
+        "###########################",
+        "..........................#",
+        "###########################",
+        "###########################",
+        "..........................#",
+        "###########################",
+        "###########################"
+      ],
+      "source_image_url": "https://xevi.web.fc2.com/druaga/images/floor60.png",
+      "verification_status": "UNVERIFIED",
+      "treasure": {
+        "item": "無し",
+        "acquisition_condition": null
+      },
+      "placements": {
+        "player_start": null,
+        "key": null,
+        "door": null,
+        "enemies": null,
+        "availability": "not_specified_in_source"
+      },
+      "source_image_markers": [
+        {
+          "marker_color": "red",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 44,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 2
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid",
+          "sequence_step": 2
+        },
+        {
+          "marker_color": "blue",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 116,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 6
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid",
+          "sequence_step": 3
+        },
+        {
+          "marker_color": "green",
+          "image_bounds_px": {
+            "x": 236,
+            "y": 188,
+            "width": 16,
+            "height": 16
+          },
+          "position": {
+            "x": 14,
+            "y": 11
+          },
+          "position_basis": "nearest_cell_center_in_source_image_grid",
+          "sequence_step": 1
+        }
+      ],
+      "described_object_positions": [
+        {
+          "object": "Ishtar",
+          "position": {
+            "x": 26,
+            "y": 6
+          },
+          "description": "right edge, center",
+          "position_basis": "derived_from_source_text"
+        },
+        {
+          "object": "stone_then_Kai",
+          "position": {
+            "x": 0,
+            "y": 6
+          },
+          "description": "left edge, center",
+          "position_basis": "derived_from_source_text"
+        }
+      ],
+      "enemy_roster": []
+    }
+  ],
+  "position_extraction": {
+    "coordinate_space": "same 27x13 source-image grid as each floor cells array; x=0..26, y=0..12",
+    "available_data": "Colored/white markers in source diagrams, explicitly described floor-60 objects, and guide-reported enemy types/counts.",
+    "unavailable_data": [
+      "player_start",
+      "key",
+      "door",
+      "enemy_positions"
+    ],
+    "unavailable_data_reason": "参照ページの各階図は壁・通路図で、開始位置、鍵、扉、敵のマップ内座標を示していません。図の下部にある敵画像は座標配置ではありません。",
+    "null_semantics": "placements の null は「出典に座標がなく未抽出」を示し、配置が存在しない意味ではありません。",
+    "verification_status": "UNVERIFIED",
+    "additional_findings": [
+      "The secondary guide explicitly says floor 1 key, door, and slime placements depend on luck; it supplies no fixed coordinates.",
+      "The four floor guides list enemy types/counts but do not locate individual enemies. Floor 52 black dragon count is missing from the source and remains null."
+    ]
+  },
+  "enemy_roster_extraction": {
+    "fields": "type and count transcribed from the four linked floor guides; sprite_id is the guide image filename stem.",
+    "phase": "Included only when the guide explicitly distinguishes normal enemies from mid-floor spawns.",
+    "null_count": "The guide omitted a numeric count; null does not mean zero.",
+    "coordinates": "The guides do not provide per-enemy map coordinates."
+  }
+}
